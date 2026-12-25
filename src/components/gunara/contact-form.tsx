@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { lacak } from "@/components/gunara/analitik-pelacak";
 
 const KEBUTUHAN = [
   "Asesmen Kematangan UMEA™",
@@ -51,6 +52,7 @@ export function ContactForm() {
           ? "Pesan Anda diterima, namun penyimpanan sementara tidak tersedia. Silakan hubungi lewat kanal ekosistem di atas."
           : "Terima kasih. Pesan Anda masuk ke pusat kendali dan akan dijawab dari jalur yang tepat."
       );
+      lacak("kontak_kirim"); // analitik: form kontak terkirim
       form.reset();
     } catch (err) {
       setStatus("gagal");

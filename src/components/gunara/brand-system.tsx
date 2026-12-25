@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy, Type, Pipette, Gauge, Braces } from "lucide-react";
 import { SectionHeading } from "@/components/gunara/section-heading";
 import { Reveal } from "@/components/gunara/reveal";
+import { lacak } from "@/components/gunara/analitik-pelacak";
 
 const PALET = [
   { nama: "Midnight Abyss", hex: "#060D1F", peran: "Kanvas utama mode gelap", swatch: "#060D1F", teksTerang: true },
@@ -56,6 +57,7 @@ function Swatch({ item }: { item: (typeof PALET)[number] }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(item.hex);
+      lacak("salin_warna", item.hex); // analitik: swatch disalin
       setCopied(true);
       setTimeout(() => setCopied(false), 1400);
     } catch {

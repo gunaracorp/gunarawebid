@@ -143,3 +143,50 @@ model CmsSetting {
   key   String @id
   value String
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ANALITIK — saraf pengukuran situs (Day 05 · tanpa cookie · privasi-first)
+// Prinsip: tidak ada cookie, tidak ada fingerprint lintas hari, tidak ada
+// data pribadi. IP di-hash dengan garam harian sehingga kunjungan tidak bisa
+// dihubungkan antarhari — angka tetap jujur, identitas tetap kosong.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Pageview agregat per halaman × hari × referrer × perangkat.
+model AnalitikPageView {
+  id       String @id @default(cuid())
+  path     String
+  /// YYYY-MM-DD zona Asia/Jakarta
+  day      String
+  /// Hanya host referrer — parameter URL dibuang demi privasi.
+  referrer String @default("(langsung)")
+  /// desktop | mobile | tablet
+  device   String @default("desktop")
+  count    Int    @default(0)
+
+  @@unique([path, day, referrer, device])
+  @@index([day])
+}
+
+/// Kunjungan unik harian — satu baris per pengunjung-anonim per hari.
+model AnalitikKunjungan {
+  id    String @id @default(cuid())
+  day   String
+  hash  String
+  paths Int    @default(1)
+
+  @@unique([day, hash])
+  @@index([day])
+}
+
+/// Event konversi & interaksi — katalog 12 event di src/lib/analitik.ts.
+model AnalitikEvent {
+  id     String  @id @default(cuid())
+  name   String
+  day    String
+  path   String?
+  detail String?
+  count  Int     @default(0)
+
+  @@unique([name, day, path, detail])
+  @@index([day])
+}

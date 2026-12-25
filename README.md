@@ -19,7 +19,7 @@
 [![WCAG AAA](https://img.shields.io/badge/WCAG-AAA_9.01%3A1-F59E0B?style=for-the-badge&logo=webaccessibilityinitiative&logoColor=0A1628)](#-sistem-warna-tersertifikasi)
 [![License MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&logo=opensourceinitiative&logoColor=0A1628)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Produksi-F59E0B?style=for-the-badge&logo=statuspage&logoColor=0A1628)](https://gunara.web.id)
-[![Versi](https://img.shields.io/badge/VERSI_v1.0.0.0-BASELINE-F59E0B?style=for-the-badge)](VERSIONING.md)
+[![Versi](https://img.shields.io/badge/VERSI_v1.3.0.5-DAY_05-F59E0B?style=for-the-badge)](VERSIONING.md)
 [![Roadmap 99 Hari](https://img.shields.io/badge/ROADMAP-99_HARI_10_FASE-0A1628?style=for-the-badge&labelColor=060D1F)](ROADMAP.md)
 [![Kunjungan](https://komarev.com/ghpvc/?username=gunaracorp&label=PENGUNJUNG&color=F59E0B&style=for-the-badge)](https://github.com/gunaracorp/gunarawebid)
 
@@ -299,7 +299,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.0.0.1` · Fase 1 — Fondasi & Tata Kelola (Day 1–9) · Progres 1/99 hari.
+**Status saat ini:** `v1.3.0.5` · Fase 1 — Fondasi & Tata Kelola (Day 1–9) · Progres 5/99 hari.
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.

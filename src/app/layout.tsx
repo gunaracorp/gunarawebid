@@ -3,6 +3,8 @@ import { Sora, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/gunara/theme-provider";
+import { AnalitikPelacak } from "@/components/gunara/analitik-pelacak";
+import { ConsentBanner } from "@/components/gunara/consent-banner";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -128,6 +130,8 @@ export default function RootLayout({
         </a>
         <ThemeProvider>{children}</ThemeProvider>
         <Toaster />
+        <AnalitikPelacak />
+        <ConsentBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

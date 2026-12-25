@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Database, FolderCog, Layers, ShieldCheck, Workflow, BrainCircuit } from "lucide-react";
-
 const DNA_FORMULA = ["V", "K", "A", "D", "P", "S", "M", "L", "E"];
 /** Makna Formula DNA sesuai dokumen brand: rumus belajar seumur hidup. */
 const DNA_LABELS: Record<string, string> = {
@@ -160,6 +159,8 @@ export function Hero() {
             >
               <a
                 href="/metodologi"
+                data-ct="cta_klik"
+                data-ctd="hero-metodologi"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-7 text-sm font-bold text-[#0a1628] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
               >
                 Jelajahi Metodologi
@@ -167,6 +168,8 @@ export function Hero() {
               </a>
               <a
                 href="/ekosistem"
+                data-ct="cta_klik"
+                data-ctd="hero-ekosistem"
                 className="inline-flex h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24]"
               >
                 Masuk Ekosistem

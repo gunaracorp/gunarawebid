@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, Compass } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { lacak } from "@/components/gunara/analitik-pelacak";
 import { NAV_LINKS } from "@/components/gunara/nav-links";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,11 @@ function ThemeToggle() {
       aria-label="Ganti mode terang / gelap"
       title="Ganti mode terang / gelap"
       className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => {
+        const tujuan = resolvedTheme === "dark" ? "light" : "dark";
+        setTheme(tujuan);
+        lacak("tema_ganti", tujuan); // analitik: tema ditukar
+      }}
     >
       <Sun className="hidden h-5 w-5 dark:block" aria-hidden />
       <Moon className="h-5 w-5 dark:hidden" aria-hidden />

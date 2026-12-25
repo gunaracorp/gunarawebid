@@ -5,12 +5,30 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.2.0.4` (Day 4 selesai)
+- **Versi saat ini:** `v1.3.0.5` (Day 5 selesai)
 - **Fase aktif:** Fase 1 — Fondasi & Tata Kelola (Day 1–9)
-- **Progres:** 4/99 hari
+- **Progres:** 5/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #005 · Day 05 · Jum 25 Des 2026 · `v1.2.0.4 → v1.3.0.5`
+
+**Judul:** Analitik Privasi-First & Persetujuan — Saraf Pengukuran Tanpa Cookie (MINOR: engine analitik baru)
+
+**Hasil:**
+- **Engine analitik di database** (`AnalitikPageView`, `AnalitikKunjungan`, `AnalitikEvent` di Prisma/SQLite): agregasi pageview per halaman×hari×referrer×perangkat + kunjungan unik harian — tanpa cookie, tanpa fingerprint lintas hari, tanpa data pribadi
+- **IP di-hash garam harian** (`hashPengunjung`): SHA-256(garam :: hari :: ip :: ua) — hash berubah tiap hari sehingga kunjungan antarhari tidak bisa dihubungkan; 21 unit test hijau (`scripts/test-analitik.ts`)
+- **API pelacakan `/api/track`**: batch maks 25 event, rute `/internal` & `/api` tak pernah dicatat, referrer dipangkas sampai host, rate-limit 40 req/menit per IP, respons selalu 204
+- **Pelacak klien** (`analitik-pelacak.tsx`): buffer + sendBeacon/fetch keepalive tiap 6 detik atau 10 event, flush on pagehide; pageview per pindah rute, scroll depth 25/50/75/100, klik tautan ekosistem (outbound), unduhan brand kit, bentangkan FAQ
+- **12 event konversi terdefinisi** (`KATALOG_EVENT`): scroll 25/50/75/100, klik CTA, klik keluar, salin warna, ganti tema, palet ⌘K, unduh brand kit, form kontak, FAQ — katalog jadi gerbang validasi API
+- **Integrasi event ke komponen eksisting**: CTA hero (data-ct), salin swatch brand-system, toggle tema header, sukses form kontak — semua lewat event kustom `gn:track`
+- **Banner persetujuan GDPR/UU PDP** (`consent-banner.tsx`): dua pilihan tegas (analitik anonim / esensial), tunda 1,2 detik, state via `useSyncExternalStore` (sinkron antar-tab, bebas hydration mismatch), panel ubah persetujuan di halaman /cookies
+- **Dasbor internal `/internal/analitik`**: kartu statistik (pageview 14 hari, unik hari ini, unik 14 hari, event), grafik 14 hari recharts, 10 halaman teratas, event konversi, sumber kunjungan, split perangkat + navigasi topbar baru
+- **Ekspor CSV** `/api/internal/analitik/export?jenis=pageview|event|kunjungan` — jendela 90 hari, siap dibuka di spreadsheet apa pun
+- **Verifikasi:** lint hijau, 21/21 unit test, build produksi lulus; halaman internal tetap terjaga middleware
+
+**Pakar:** `E43` Data & Analytics Engineering (150 th) · `B16` Privacy & Data Protection Counsel (150 th) · `E17` Human–Computer Interaction (150 th)
 
 ### #004 · Day 04 · Min 22 Nov 2026 · `v1.1.0.3 → v1.2.0.4`
 

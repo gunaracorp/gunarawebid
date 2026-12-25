@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPageShell, type LegalBagian } from "@/components/gunara/legal-page";
 import { Reveal } from "@/components/gunara/reveal";
 import { OPERATOR } from "@/lib/legal";
+import { PengaturanPrivasi } from "@/components/gunara/consent-banner";
 
 export const metadata: Metadata = {
   title: "Kebijakan Cookie — Transparansi Teknologi Pelacak",
@@ -162,7 +163,12 @@ export default function CookiesPage() {
       }
       intro="Transparan sampai ke lapisan teknis. Halaman ini mencantumkan setiap cookie yang kami gunakan — beserta tujuan dan masa simpannya — supaya Anda selalu memegang kendali penuh atas perangkat Anda."
       bagian={BAGIAN}
-      extra={<TabelCookie />}
+      extra={
+        <>
+          <PengaturanPrivasi />
+          <TabelCookie />
+        </>
+      }
     />
   );
 }

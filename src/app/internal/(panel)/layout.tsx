@@ -12,7 +12,7 @@ export default function InternalPanelLayout({ children }: { children: React.Reac
       </main>
       <footer className="mt-auto border-t border-[#1b3455]">
         <p className="mx-auto max-w-7xl px-4 py-5 font-mono text-[10px] tracking-[0.18em] text-[#5c87b8] sm:px-6 lg:px-8">
-          G-DOS INTERNAL · DOKUMEN RAHASIA GUNARA · SESI TERENKRIPSI HTTPS · v1.2.0.4
+          G-DOS INTERNAL · DOKUMEN RAHASIA GUNARA · SESI TERENKRIPSI HTTPS · v1.3.0.5
         </p>
       </footer>
     </div>
