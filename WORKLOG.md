@@ -5,12 +5,47 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.6.0.41` (Day 41 selesai — forward-port dari Fase 5)
+- **Versi saat ini:** `v1.7.0.44` (Day 44 selesai — forward-port dari Fase 5)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 41/99 hari
+- **Progres:** 44/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #044 · Day 44 · Jum 25 Des 2026 · `v1.7.0.43 → v1.7.0.44`
+
+**Judul:** Self-Assessment Maturity Digital — Cermin Kematangan Organisasi (BUILD: instrument)
+
+**Hasil:**
+- **12 pertanyaan × 4 dimensi** (Struktur, Sistem, Identitas, Eksekusi — masing-masing 3): skala jawaban 0–4 verbal (Tidak → Konsisten) via radiogroup aksesibel (aria-checked)
+- **Hasil lengkap**: skor 0–48 → 6 level (Ad Hoc → Selamat → Terstruktur → Tersistem → Tangguh → Institusional), bar skor per dimensi, rekomendasi tier UMEA + pack G-DOS, perbandingan dengan jawaban sebelumnya
+- **Privasi total**: jawaban & riwayat tersimpan hanya di localStorage (tanpa POST mana pun) — event `asesmen_selesai` (ke-14) hanya mencatat skor, tanpa isi jawaban; riwayat via useSyncExternalStore (lint bersih)
+
+**Pakar:** `E35` Organizational Assessment & Psychometrics (150 th) · `E17` Human–Computer Interaction (150 th)
+
+### #043 · Day 43 · Jum 25 Des 2026 · `v1.7.0.42 → v1.7.0.43`
+
+**Judul:** UWA-7 Explorer — Tujuh Lapisan Jadi Hidup Interaktif (BUILD: instrument)
+
+**Hasil:**
+- **Pemilih 7 lapisan** sidebar + detail per lapisan: prinsip satu kalimat, checklist 3 butir implementasi, contoh nyata dari situs ini (setiap contoh mereferensikan fitur yang benar-benar ada — contrast.py, middleware Day 06, dsb.)
+- **Progres tersimpan**: 21 butir checklist di localStorage via useSyncExternalStore + event sinkron — ringkasan per lapisan di sidebar, progres total di atas, tombol mulai ulang
+- **Status lapisan tuntas** muncul di sidebar — dari dokumen statis menjadi instrumen kerja
+
+**Pakar:** `E3` Systems Architecture (150 th) · `D29` Interaction Design Systems (150 th)
+
+### #042 · Day 42 · Jum 25 Des 2026 · `v1.6.0.41 → v1.7.0.42`
+
+**Judul:** Kalkulator Tier UMEA — Tangga Organisasi Jadi Interaktif (MINOR: tool suite baru)
+
+**Hasil:**
+- **Dua slider nyata** (anggota 1–21, pendapatan Rp 0–500 juta) → posisi tier UMEA seketika: nama, analogi (gerobak → resilient enterprise), fokus struktural
+- **Insight doktrin**: sisa kapasitas kursi sebelum naik tier, tier berikutnya + ambangnya, rekomendasi pack G-DOS per tier (D-10 → D-165)
+- **Kesehatan HMU**: pendapatan per anggota vs ambang Hukum Minimum Usaha Rp 4,9 juta/bln — indikator layak/tidak dengan warna semantik
+- **Tangga visual 6 tier** dengan penanda ANDA DI SINI + CTA konsultasi terlacak analitik (`cta_klik`); hub `/alat` melayani ketiga alat, masuk navigasi utama + sitemap
+- **Nol kirim data**: seluruh perhitungan di peramban — alat gratis tanpa email gate
+
+**Pakar:** `A12` Business Architecture & Organization Design (150 th) · `E17` Human–Computer Interaction (150 th) · `D33` Frontend Engineering (150 th)
 
 ### #041 · Day 41 · Jum 25 Des 2026 · `v1.5.0.25 → v1.6.0.41`
 

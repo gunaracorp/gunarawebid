@@ -5,6 +5,7 @@ export const NAV_LINKS = [
   { href: "/", label: "Beranda" },
   { href: "/metodologi", label: "Metodologi" },
   { href: "/layanan", label: "Layanan" },
+  { href: "/alat", label: "Alat" },
   { href: "/ekosistem", label: "Ekosistem" },
   { href: "/blog", label: "Jurnal" },
   { href: "/tentang", label: "Tentang" },

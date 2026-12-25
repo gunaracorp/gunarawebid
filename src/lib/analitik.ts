@@ -89,7 +89,7 @@ export function bersihkanPath(raw: string | null | undefined): string | null {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// KATALOG EVENT — definisi konversi terukur (Day 05 + Day 25, roadmap)
+// KATALOG EVENT — definisi konversi terukur (Day 05 + 25 + 44, roadmap)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface DefinisiEvent {
@@ -111,6 +111,7 @@ export const KATALOG_EVENT: Record<string, DefinisiEvent> = {
   kontak_kirim: { label: "Form Kontak", deskripsi: "Form kontak terkirim sukses." },
   faq_buka: { label: "FAQ Dibuka", deskripsi: "Item pertanyaan FAQ dibentangkan." },
   buletin_langganan: { label: "Langganan Buletin", deskripsi: "Email masuk daftar buletin." },
+  asesmen_selesai: { label: "Asesmen Selesai", deskripsi: "Self-assessment maturity diselesaikan." },
 };
 
 /** Nama-nama event valid — gerbang API menolak di luar daftar ini. */

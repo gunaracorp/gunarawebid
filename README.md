@@ -299,7 +299,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.6.0.41` · Day 41 (Command Palette Publik ⌘K) dieksekusi forward · Progres 41/99 hari.
+**Status saat ini:** `v1.7.0.44` · Day 44 (Suite Alat Interaktif: UMEA/UWA-7/Asesmen) dieksekusi forward · Progres 44/99 hari.
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.

@@ -18,7 +18,7 @@ const FASE = [
   { fase: "F10", hari: "93–99", periode: "21 Feb – 27 Feb 2027", fokus: "Peluncuran Peradaban v2.0.0.0", lapis: "L07 — Waktu", target: "v2.0.0.99" },
 ];
 
-const HARI_SELESAI = 41; // Day 41 ✅ (palet perintah publik ⌘K) — sinkron WORKLOG.md
+const HARI_SELESAI = 44; // Day 44 ✅ (suite alat interaktif) — sinkron WORKLOG.md
 const HARI_TOTAL = 99;
 
 export default function InternalRoadmapPage() {
@@ -68,7 +68,7 @@ export default function InternalRoadmapPage() {
             />
           </div>
           <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-[#5c87b8]">
-            POSISI: HARI 41 SELESAI ✅ (⌘K PUBLIK) · BERIKUTNYA HARI 42 — KALKULATOR TIER UMEA
+            POSISI: HARI 44 SELESAI ✅ (SUITE ALAT) · SESI LANJUTAN MENYUSUL HARI 45+
           </p>
         </div>
       </section>
