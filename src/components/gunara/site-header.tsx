@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, Compass } from "lucide-react";
+import { Moon, Sun, Menu, Compass, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { lacak } from "@/components/gunara/analitik-pelacak";
@@ -123,6 +123,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Pemicu palet perintah ⌘K (Day 41) — juga bisa lewat keyboard langsung */}
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Buka palet perintah (Ctrl/Cmd+K)"
+            title="Palet perintah — Ctrl/Cmd+K"
+            className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
+            onClick={() => window.dispatchEvent(new Event("gn:palette"))}
+          >
+            <Search className="h-5 w-5" aria-hidden />
+          </Button>
           <ThemeToggle />
           <Link
             href="/kontak"

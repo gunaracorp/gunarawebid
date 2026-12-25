@@ -5,12 +5,25 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.5.0.25` (Day 25 selesai — forward-port dari Fase 3)
-- **Fase aktif:** Fase 2 — Otoritas Domain & Produksi (Day 10–18)
-- **Progres:** 25/99 hari (17-24 menyusul secara berurutan; Day 25 dieksekusi lebih awal karena mesin konversi adalah urusan bisnis yang paling mengunci nilai)
+- **Versi saat ini:** `v1.6.0.41` (Day 41 selesai — forward-port dari Fase 5)
+- **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
+- **Progres:** 41/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #041 · Day 41 · Jum 25 Des 2026 · `v1.5.0.25 → v1.6.0.41`
+
+**Judul:** Command Palette Publik ⌘K — Seluruh Situs Dalam Jangkauan Tangan (MINOR: UX subsystem)
+
+**Hasil:**
+- **Palet perintah publik** (`command-palette-publik.tsx`): Ctrl/Cmd+K di semua halaman publik — gaya terminal G-DOS identik dengan palet internal, tapi wilayahnya terpisah (PublicShell) sehingga tidak konflik di area internal
+- **Cakupan lengkap**: 9 halaman publik, 3 alat interaktif (UMEA/UWA-7/asesmen), aksi cepat ganti tema, langganan buletin, plus artikel jurnal via fetch malas dari API headless publik (maks 30, cache s-maxage)
+- **Pemicu ganda**: keyboard ⌘K/Ctrl-K + tombol pencarian di header (aria-label lengkap) — mobile pun bisa membuka
+- **Analitik tersambung**: event `palet_buka` tercatat saat dibuka, `tema_ganti` saat aksi tema dipilih
+- **Aksesibilitas**: role dialog + aria-modal, fokus otomatis ke input, ↑↓/Enter/Esc, scroll-into-view item aktif, body scroll terkunci saat terbuka
+
+**Pakar:** `E17` Human–Computer Interaction (150 th) · `D29` Interaction Design Systems (150 th)
 
 ### #025 · Day 25 · Jum 25 Des 2026 · `v1.4.0.16 → v1.5.0.25`
 

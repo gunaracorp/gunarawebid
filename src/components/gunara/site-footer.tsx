@@ -5,6 +5,7 @@ import { ScrollProgress } from "@/components/gunara/scroll-progress";
 import { BackToTop } from "@/components/gunara/back-to-top";
 import { VERSI } from "@/lib/versi";
 import { FormBuletin } from "@/components/gunara/form-buletin";
+import { CommandPalettePublik } from "@/components/gunara/command-palette-publik";
 
 /** Tautan dokumen legal & bantuan — standar situs internasional. */
 const LEGAL_LINKS = [
@@ -25,6 +26,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       </main>
       <SiteFooter />
       <BackToTop />
+      <CommandPalettePublik />
     </div>
   );
 }
