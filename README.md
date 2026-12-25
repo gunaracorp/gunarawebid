@@ -64,14 +64,20 @@
 
 - **Personal Command Center** — satu halaman memetakan seluruh ekosistem digital: metodologi, ekosistem domain, dan sistem identitas.
 - **DNA Formula Interaktif** — rumus `V → K → A → D → P → S → M → L → E` di hero dengan animasi reveal bertahap.
-- **Command Palette G-DOS** — panel perintah bergaya terminal di hero, menghadirkan nuansa "operating system".
+- **Command Palette ⌘K Ganda** — palet publik (seluruh situs + alat + artikel jurnal) dan palet internal (CMS + dasbor) — satu gaya terminal G-DOS, dua wilayah.
+- **Suite Alat Interaktif** — Kalkulator Tier UMEA, UWA-7 Explorer (checklist tersimpan), dan Self-Assessment Maturity Digital: gratis, jalan di peramban, tanpa kirim data.
+- **Analitik Privasi-First** — tanpa cookie: IP di-hash garam harian, 14 event konversi terukur, dasbor internal + ekspor CSV; banner persetujuan GDPR/UU PDP dua pilihan.
+- **Observabilitas** — log error tiga jalur (klien/boundary/API) dengan fingerprint dedup, health endpoint ping database, error budget SLO 99,9% di dasbor.
+- **PWA Baseline** — manifest + ikon maskable + service worker network-first + halaman offline bergaya terminal; situs bisa dipasang.
+- **OG Image Brand Otomatis** — 8 rute statis digambar saat build dengan frame blueprint navy-amber; artikel CMS punya generator dinamis 1200×630.
+- **Mesin Buletin** — langganan dari footer/landing, honeypot + rate limit, unsubscribe satu klik via token, dasbor + ekspor CSV.
+- **Security Headers** — HSTS preload 2 tahun, CSP, Permissions-Policy, security.txt (RFC 9116) — di middleware, tanpa bergantung host.
+- **Anggaran Performa di CI** — tools/budget.py mengukur gzip riil (JS/CSS/font) dan menahan regressi sebelum deploy.
+- **Backup & DR Teruji** — arsip harian + dump JSON + manifest SHA-256, retensi 30 hari, runbook pemulihan satu halaman yang sudah dipraktikkan.
 - **Dual Theme** — mode gelap (default) dan terang dengan transisi halus; token warna terpusat di CSS variables.
 - **Sistem Warna Tersertifikasi** — tabel kontras WCAG riil, dihitung dengan script Python, bukan klaim kosong.
-- **Klik-untuk-Salin Palet** — setiap swatch warna menyalin nilai hex ke clipboard.
-- **Arsitektur Konten UWA-7** — 7 lapisan informasi: Alam Fisik, Akal, Ilmu, Penglihatan, Rahmah, Otoritas, Waktu.
-- **SEO & Structured Data** — metadata OpenGraph, Twitter Card, dan JSON-LD `Person` lengkap dengan `knowsAbout` dan `worksFor`.
-- **Aksesibilitas** — semantic HTML, skip-link, `aria-labelledby`, dukungan `prefers-reduced-motion`, dan status bar `dt/dd` yang benar.
-- **Performa** — Next.js 16 Turbopack, React 19, font self-hosted via `next/font` (Sora, Manrope, JetBrains Mono).
+- **Aksesibilitas** — semantic HTML, skip-link, `aria-labelledby`, dukungan `prefers-reduced-motion`, radiogroup/aria-live di semua form.
+- **Performa** — Next.js 16 Turbopack, React 19, font self-hosted via `next/font` (Sora, Manrope, JetBrains Mono), gambar AVIF/WebP.
 
 <!-- ══════════════════════ FILOSOFI ══════════════════════ -->
 
@@ -216,7 +222,10 @@ gunarawebid/
 │   │   ├── layout.tsx          # metadata SEO + JSON-LD Person + ThemeProvider
 │   │   ├── page.tsx            # komposisi 7 section
 │   │   ├── globals.css         # design tokens navy-amber + animasi
-│   │   └── api/route.ts        # health check endpoint
+│   │   ├── alat/               # kalkulator UMEA, UWA-7 explorer, asesmen
+│   │   ├── buletin/            # landing buletin + API langganan/keluar
+│   │   ├── offline/            # fallback PWA (service worker)
+│   │   └── api/route.ts        # health check endpoint (ping DB + komponen)
 │   ├── components/
 │   │   ├── gunara/             # hero, philosophy, methodology, ecosystem,
 │   │   │                       # brand-system, contact-cta, header, footer
@@ -228,11 +237,13 @@ gunarawebid/
 │   └── brand/                  # gunara-brand-guideline.pdf (9 halaman)
 ├── tools/
 │   ├── contrast.py             # pengukur kontras WCAG 2.1
+│   ├── budget.py               # pengukur anggaran performa gzip
 │   ├── contrast-results.json   # 15 pasangan warna terukur
 │   └── stamp_pages.py          # penomoran halaman PDF brand guideline
-├── .github/workflows/          # CI build + snake animation
-├── public/                     # logo.svg, gunara-mark.svg, robots.txt
-├── prisma/                     # schema database (opsional)
+├── docs/ops/                   # runbook DR, kebijakan error budget, vault
+├── .github/workflows/          # CI lint+build+budget + snake animation
+├── public/                     # logo.svg, gunara-mark.svg, icons/, sw.js
+├── prisma/                     # schema database (CMS + analitik + ops)
 └── package.json
 ```
 
@@ -273,6 +284,10 @@ npm install && npm run dev
 | `bun run start` | Jalankan hasil build produksi |
 | `bun run lint` | ESLint seluruh proyek |
 | `bun run contrast` | Ukur ulang kontras WCAG (Python) |
+| `bun run budget` | Ukur anggaran performa gzip (Python) |
+| `bun run test` | Unit test pustaka analitik (Bun) |
+| `bun run backup` | Arsip backup DB + konten (retensi 30 hari) |
+| `bun run restore` | Pulihkan dari arsip backup terverifikasi |
 | `bun run db:generate` | Generate Prisma client |
 
 ### Deployment
@@ -329,10 +344,19 @@ seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/
 - [x] 7 section lengkap dengan animasi reveal
 - [x] Sertifikasi kontras WCAG (script terukur)
 - [x] Brand guideline PDF 9 halaman
+- [x] Analitik privasi-first + persetujuan (Day 05)
+- [x] Security headers & security.txt (Day 06)
+- [x] Anggaran performa di CI (Day 07)
+- [x] Observabilitas & error budget (Day 08)
+- [x] Backup/restore teruji + runbook DR (Day 09)
+- [x] OG image semua rute + paket ikon lengkap (Day 14–15)
+- [x] PWA baseline + halaman offline (Day 16)
+- [x] Mesin buletin footer→landing→dasbor (Day 25)
+- [x] Command palette publik ⌘K (Day 41)
+- [x] Suite alat interaktif UMEA/UWA-7/asesmen (Day 42–44)
 - [ ] Foto profil resmi menggantikan placeholder (terjadwal ulang di roadmap 99 hari)
 - [ ] Halaman Gunara OS di juraganwebsite.web.id → Day 73
 - [ ] Multi-bahasa (id / en) via `next-intl` → Day 29
-- [ ] Form kontak terhubung backend → Day 56
 
 </details>
 
