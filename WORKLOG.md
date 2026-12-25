@@ -5,12 +5,27 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.46` (Day 46 selesai — Scroll Storytelling Hero)
+- **Versi saat ini:** `v1.7.0.47` (Day 47 selesai — Skeleton & Loading States)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 46/99 hari
+- **Progres:** 47/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #047 · Day 47 · Sab 26 Des 2026 · `v1.7.0.46 → v1.7.0.47`
+
+**Judul:** Skeleton & Loading States — Menunggu Punya Tata Krama (BUILD: loading system)
+
+**Hasil:**
+- **Sistem skeleton bermerek** (`loading/skeleton-blok.tsx`): 7 blok yang menebak struktur halaman yang datang — `PanggungMemuat` (pembungkus `role="status"` + `aria-live` + teks sr-only per konteks), `SkJudulHalaman`, `SkKartuArtikel` (16:9 → CLS nol), `SkRangkaArtikel`, `SkBarisDaftar`, `SkPanelDasbor`, `SkRangkaEditor` — bukan spinner kosong di tengah ruang kosong
+- **29 `loading.tsx` dilindungi** — seluruh direktori rute ber-page.tsx (blog & [slug], buletin, alat + 3 instrumen, ekosistem, metodologi, tentang, layanan, kontak, faq, beranda, 3 dokumen legal, login, grup panel + analitik/observabilitas/cms/media/tulis/[id]) kecuali `api` & `offline`; sebelumnya: nol
+- **Gerak tunggal GPU-only**: `.sk-shimmer` (sapuan cahaya translateX 1,4s `--ease-standard`) menggantikan `animate-pulse` di ui/skeleton — satu-satunya gerak skeleton situs; keyframe `gn-berkilau`/`gn-putar` transform-only, keduanya dimatikan penuh di `prefers-reduced-motion` (balok & cincin tetap tampak statis)
+- **Spinner bermerek `SpinnerGunara`** — cincin SVG busur amber (155°) di atas cincin dasar redup, rotasi `gn-putar` 0,9s linear, 4 ukuran; doktrin **hanya untuk proses > 300ms**; Loader2/animate-spin liar dilenyuhkan di 6 komponen (kontak, buletin, login, media-library ×2, media-picker ×2, post-editor autosave "MENYIMPAN…")
+- **Optimistic UI aksi cepat**: hook `useSalinOptimis` — ikon salin langsung berganti centang saat ditekan tanpa menunggu clipboard resolve (pulih 1,4s, fallback textarea manual); dipakai swatch brand-system (event `salin_warna` ikut terkirim) & salin-tautan media-library (toast instan sebelum tulis)
+- **Auditor statis `scripts/audit_loading.py`** — 6 pengukuran: cakupan loading.tsx per direktori rute (kecuali api/offline), aksesibilitas role="status", larangan animate-spin/Loader2 di luar spinner baku, larangan animate-pulse, keyframes loading bebas properti layout + guard reduced-motion wajib, kontrak SpinnerGunara pada 6 komponen proses; riwayat `scripts/loading-results.json` — hasil akhir **LULUS: nol temuan** (auditor menemukan & menuntaskan 9 rute anak tanpa loading: alat/umea-uwa7-asesmen dapat rangka instrumen, cms/media grid aset, observabilitas rangka grafik, 4 panel dasbor)
+- **Spesifikasi terkunci** `docs/brand/loading.md`: doktrin tata krama menunggu, anatomi 3 gerbang (skeleton/spinner/optimistic), fisika angka (mengapa ambang 300ms, shimmer 1,4s, putar 0,9s), kontrak aksesibilitas, Do/Don't, prosedur eksekusi ulang
+
+**Pakar:** `D28` UX Architecture & Information Design (150 th) · `D27` Motion Graphics & Animation Design (150 th)
 
 ### #046 · Day 46 · Sab 26 Des 2026 · `v1.7.0.45 → v1.7.0.46`
 

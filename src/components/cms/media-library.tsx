@@ -6,7 +6,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Copy, Loader2, Trash2, UploadCloud } from "lucide-react";
+import { Copy, Trash2, UploadCloud } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 import { toast } from "@/hooks/use-toast";
 
 type MediaItem = {
@@ -91,7 +92,7 @@ export function MediaLibraryScreen() {
             disabled={mengunggah}
             className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.95] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
-            {mengunggah ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
+            {mengunggah ? <SpinnerGunara ukuran="sm" /> : <UploadCloud className="h-4 w-4" />}
             Unggah
           </button>
           <input
@@ -110,7 +111,7 @@ export function MediaLibraryScreen() {
 
       {memuat ? (
         <p className="flex items-center gap-2 px-2 py-10 text-sm text-[#5c87b8]">
-          <Loader2 className="h-4 w-4 animate-spin" /> Memuat pustaka…
+          <SpinnerGunara ukuran="sm" /> Memuat pustaka…
         </p>
       ) : items.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-[#254872] bg-[#0a1628] px-6 py-16 text-center text-sm text-[#5c87b8]">
@@ -145,9 +146,10 @@ export function MediaLibraryScreen() {
                 <div className="mt-2.5 flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(`/api/cms/media/${m.id}`).catch(() => {});
+                    onClick={() => {
+                      // Optimistic: umpan balik instan dulu, tulis clipboard menyusul.
                       toast({ title: "Tautan aset dicopy", description: `/api/cms/media/${m.id}` });
+                      navigator.clipboard?.writeText(`/api/cms/media/${m.id}`).catch(() => {});
                     }}
                     className="inline-flex items-center gap-1.5 rounded-full border border-[#254872] px-2.5 py-1 font-mono text-[10px] text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.05] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >

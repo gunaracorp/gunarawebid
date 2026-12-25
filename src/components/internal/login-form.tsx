@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, LockKeyhole, ShieldAlert, Terminal } from "lucide-react";
+import { LockKeyhole, ShieldAlert, Terminal } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 import { GunaraMonogram } from "@/components/gunara/site-header";
 
 /** Gerbang masuk G-DOS — satu kunci, disimpan di env INTERNAL_ACCESS_KEY. */
@@ -102,7 +103,7 @@ export function LoginForm({ setup }: { setup: boolean }) {
               disabled={status === "cek"}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-6 text-sm font-bold text-[var(--gn-navy-900)] shadow-lg shadow-amber-500/20 transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
-              {status === "cek" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
+              {status === "cek" ? <SpinnerGunara ukuran="sm" /> : null}
               Masuk
             </button>
           </div>

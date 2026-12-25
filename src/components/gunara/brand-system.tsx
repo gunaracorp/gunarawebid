@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Copy, Type, Pipette, Gauge, Braces } from "lucide-react";
 import { SectionHeading } from "@/components/gunara/section-heading";
 import { Reveal } from "@/components/gunara/reveal";
-import { lacak } from "@/components/gunara/analitik-pelacak";
+import { useSalinOptimis } from "@/lib/use-salin-optimis";
 
 const PALET = [
   { nama: "Midnight Abyss", hex: "#060D1F", peran: "Kanvas utama mode gelap", swatch: "#060D1F", teksTerang: true },
@@ -52,23 +51,18 @@ const TOKENS = [
 ];
 
 function Swatch({ item }: { item: (typeof PALET)[number] }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(item.hex);
-      lacak("salin_warna", item.hex); // analitik: swatch disalin
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
-    } catch {
-      setCopied(false);
-    }
-  };
+  // Day 47 optimistic UI: ikon centang langsung berganti saat ditekan —
+  // tanpa menunggu clipboard resolve (proses ≤ 300ms tidak menunggu).
+  const { tersalin, salin } = useSalinOptimis({
+    teks: item.hex,
+    event: "salin_warna",
+    eventDetail: item.hex,
+  });
 
   return (
     <button
       type="button"
-      onClick={copy}
+      onClick={salin}
       className="group overflow-hidden rounded-2xl border border-border bg-card text-left transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)]"
       aria-label={`Salin kode warna ${item.nama} ${item.hex}`}
     >
@@ -90,7 +84,7 @@ function Swatch({ item }: { item: (typeof PALET)[number] }) {
               : "bg-[#0a1628]/10 text-[#0a1628]/60"
           } opacity-60 group-hover:opacity-100`}
         >
-          {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+          {tersalin ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
         </span>
       </div>
       <div className="p-3.5">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { CheckCircle2, Mail } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 
 type Status = "idle" | "mengirim" | "sukses" | "gagal";
 
@@ -108,7 +109,7 @@ export function FormBuletin({ lengkap = false, sumber = "buletin" }: { lengkap?:
               : "mi-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-5 text-sm font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-60"
           }
         >
-          {status === "mengirim" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Mail className="h-4 w-4" aria-hidden />}
+          {status === "mengirim" ? <SpinnerGunara ukuran="sm" /> : <Mail className="h-4 w-4" aria-hidden />}
           {status === "mengirim" ? "Mendaftarkan..." : "Daftar"}
         </button>
       </div>

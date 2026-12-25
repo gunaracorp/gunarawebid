@@ -7,7 +7,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Loader2, Trash2, UploadCloud } from "lucide-react";
+import { Trash2, UploadCloud } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 import {
   Dialog,
   DialogContent,
@@ -107,7 +108,7 @@ export function MediaPickerDialog(props: {
             onClick={() => inputRef.current?.click()}
             className="gap-2 border-[#254872] bg-transparent text-[#a9bcd6] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
-            {mengunggah ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
+            {mengunggah ? <SpinnerGunara ukuran="sm" /> : <UploadCloud className="h-4 w-4" />}
             Unggah berkas
           </Button>
           <span className="font-mono text-[11px] text-[#5c87b8]">{items.length} ASET</span>
@@ -127,7 +128,7 @@ export function MediaPickerDialog(props: {
         <div className="nice-scroll max-h-[52vh] overflow-y-auto pr-1">
           {memuat ? (
             <p className="flex items-center gap-2 px-1 py-8 text-sm text-[#5c87b8]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Memuat pustaka…
+              <SpinnerGunara ukuran="sm" /> Memuat pustaka…
             </p>
           ) : items.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-[#254872] px-5 py-10 text-center text-sm text-[#5c87b8]">

@@ -2,7 +2,7 @@
   "hari": 45,
   "versi": "v1.7.0.45",
   "ringkasan": {
-    "berkas_tsx": 138,
+    "berkas_tsx": 169,
     "elemen_interaktif": 105,
     "hover": 302,
     "active": 63,
@@ -34,7 +34,35 @@
   },
   "berkas": [
     {
+      "berkas": "src/app/alat/asesmen/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/alat/asesmen/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/alat/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -65,7 +93,35 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/alat/umea/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/alat/umea/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/alat/uwa7/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -107,6 +163,20 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/blog/[slug]/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/blog/[slug]/page.tsx",
       "elemen_interaktif": 1,
       "hover": 5,
@@ -119,6 +189,20 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/blog/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -158,6 +242,20 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/buletin/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/buletin/page.tsx",
       "elemen_interaktif": 1,
       "hover": 0,
@@ -172,7 +270,35 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/cookies/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/cookies/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/ekosistem/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -230,6 +356,20 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/faq/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/faq/opengraph-image.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
@@ -260,6 +400,20 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/internal/(panel)/analitik/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/internal/(panel)/analitik/page.tsx",
       "elemen_interaktif": 1,
       "hover": 2,
@@ -270,6 +424,20 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/buletin/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -292,7 +460,49 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/internal/(panel)/cms/[id]/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/internal/(panel)/cms/[id]/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/cms/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/cms/media/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -336,7 +546,35 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/internal/(panel)/cms/tulis/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/internal/(panel)/cms/tulis/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/dokumen/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -360,6 +598,20 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/identitas/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -396,6 +648,34 @@
       "alasan_delegasi": "skip-link punya fokus via .skip-link:focus di globals.css"
     },
     {
+      "berkas": "src/app/internal/(panel)/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/observabilitas/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/internal/(panel)/observabilitas/page.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
@@ -420,6 +700,20 @@
       "durasi_terpakai": [
         "300"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/roadmap/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -456,7 +750,35 @@
       "alasan_delegasi": "skip-link punya fokus via .skip-link:focus di globals.css"
     },
     {
+      "berkas": "src/app/internal/login/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/internal/login/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/kontak/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -494,6 +816,20 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/layanan/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -542,6 +878,34 @@
       "fokus_gagal": false,
       "delegasi_fokus": true,
       "alasan_delegasi": "skip-link punya fokus via .skip-link:focus di globals.css"
+    },
+    {
+      "berkas": "src/app/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/metodologi/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
     },
     {
       "berkas": "src/app/metodologi/opengraph-image.tsx",
@@ -630,7 +994,35 @@
       "alasan_delegasi": ""
     },
     {
+      "berkas": "src/app/privacy/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
       "berkas": "src/app/privacy/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/tentang/loading.tsx",
       "elemen_interaktif": 0,
       "hover": 0,
       "active": 0,
@@ -668,6 +1060,20 @@
       "durasi_terpakai": [
         "300"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/terms/loading.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -1209,6 +1615,34 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/components/gunara/loading/skeleton-blok.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/components/gunara/loading/spinner-gunara.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,

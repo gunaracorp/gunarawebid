@@ -1,0 +1,151 @@
+{
+  "hari": 47,
+  "fase": "F5 — Pengalaman Interaktif",
+  "hasil": "LULUS",
+  "temuan_keras": 0,
+  "rute_dilindungi": [
+    {
+      "rute": "src/app/alat/asesmen",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/alat",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/alat/umea",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/alat/uwa7",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/blog/[slug]",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/blog",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/buletin",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/cookies",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/ekosistem",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/faq",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/analitik",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/buletin",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/cms/[id]",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/cms/media",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/cms",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/cms/tulis",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/dokumen",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/identitas",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/observabilitas",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/(panel)/roadmap",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/internal/login",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/kontak",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/layanan",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/metodologi",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/privacy",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/tentang",
+      "aksesibel": true
+    },
+    {
+      "rute": "src/app/terms",
+      "aksesibel": true
+    }
+  ],
+  "referensi_proses": [
+    {
+      "berkas": "src/components/cms/media-library.tsx",
+      "spinner_baku": true
+    },
+    {
+      "berkas": "src/components/cms/media-picker.tsx",
+      "spinner_baku": true
+    },
+    {
+      "berkas": "src/components/cms/post-editor.tsx",
+      "spinner_baku": true
+    },
+    {
+      "berkas": "src/components/gunara/contact-form.tsx",
+      "spinner_baku": true
+    },
+    {
+      "berkas": "src/components/gunara/form-buletin.tsx",
+      "spinner_baku": true
+    },
+    {
+      "berkas": "src/components/internal/login-form.tsx",
+      "spinner_baku": true
+    }
+  ],
+  "temuan": []
+}

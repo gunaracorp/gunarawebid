@@ -34,13 +34,13 @@ import {
   EyeOff,
   Globe2,
   History,
-  Loader2,
   Newspaper,
   Plus,
   Save,
   Search,
   Trash2,
 } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 import type { Block, BlockType } from "@/lib/cms/blocks";
 import { computeReadingMinutes, countWords, STATUS_LABEL } from "@/lib/cms/blocks";
 import { BlockRenderer } from "@/components/cms/block-renderer";
@@ -399,7 +399,7 @@ export function PostEditor(props: {
           </span>
           <span className="hidden font-mono text-[11px] text-[#5c87b8] md:inline">
             {menyimpan ? (
-              <span className="flex items-center gap-2"><Loader2 className="h-3 w-3 animate-spin" /> MENYIMPAN…</span>
+              <span className="flex items-center gap-2"><SpinnerGunara ukuran="xs" /> MENYIMPAN…</span>
             ) : kotor ? (
               "BELUM TERSIMPAN — AUTOSAVE AKTIF"
             ) : tersimpanPada ? (

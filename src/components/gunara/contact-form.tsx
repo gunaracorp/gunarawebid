@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
+import { SpinnerGunara } from "@/components/gunara/loading/spinner-gunara";
 import { lacak } from "@/components/gunara/analitik-pelacak";
 
 const KEBUTUHAN = [
@@ -160,7 +161,7 @@ export function ContactForm() {
           className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-[transform,box-shadow,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:bg-[var(--gn-amber-400)] hover:shadow-2xl hover:shadow-amber-500/35 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-70"
         >
           {status === "mengirim" ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            <SpinnerGunara ukuran="sm" />
           ) : (
             <Send className="h-4 w-4" aria-hidden />
           )}

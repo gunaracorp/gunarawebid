@@ -401,13 +401,73 @@
   outline-offset: 2px;
 }
 
+/* ── Sistem Loading Day 47 — skeleton berkilau & spinner bermerek ──
+   .sk-shimmer      — sapuan cahaya amber-di-navy pada balok skeleton;
+                      gerak = translateX (transform, GPU-only), bukan opacity
+                      halus, agar kontur balok tetap terbaca saat memuat
+   .spinner-gunara  — cincin proses bermerek (rotasi transform, GPU-only);
+                      doktrin: hanya untuk proses > 300ms (lihat
+                      docs/brand/loading.md) — di bawahnya, teks tombol
+                      yang berubah adalah sinyal utamanya
+   Keduanya dimatikan penuh di prefers-reduced-motion (blok bawah) —
+   balok skeleton tetap tampil statis, cincin tetap tampak sebagai tanda. */
+@keyframes gn-berkilau {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.sk-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.sk-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.06) 38%,
+    rgba(251, 191, 36, 0.14) 50%,
+    rgba(245, 158, 11, 0.06) 62%,
+    transparent 100%
+  );
+  animation: gn-berkilau 1.4s var(--ease-standard) infinite;
+}
+
+@keyframes gn-putar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-gunara {
+  animation: gn-putar 0.9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .status-dot::after,
   .spin-slow,
   .orbit-spin,
   .orbit-spin-fast,
-  .dash-flow {
+  .dash-flow,
+  .sk-shimmer::after,
+  .spinner-gunara {
     animation: none;
+  }
+  /* Skeleton statis penuh: sapuan cahaya hilang, balok tetap tampak; */
+  .sk-shimmer::after {
+    transform: none;
+    opacity: 0.5;
   }
   html {
     scroll-behavior: auto;
