@@ -20,6 +20,7 @@
 - **12 pertanyaan × 4 dimensi** (Struktur, Sistem, Identitas, Eksekusi — masing-masing 3): skala jawaban 0–4 verbal (Tidak → Konsisten) via radiogroup aksesibel (aria-checked)
 - **Hasil lengkap**: skor 0–48 → 6 level (Ad Hoc → Selamat → Terstruktur → Tersistem → Tangguh → Institusional), bar skor per dimensi, rekomendasi tier UMEA + pack G-DOS, perbandingan dengan jawaban sebelumnya
 - **Privasi total**: jawaban & riwayat tersimpan hanya di localStorage (tanpa POST mana pun) — event `asesmen_selesai` (ke-14) hanya mencatat skor, tanpa isi jawaban; riwayat via useSyncExternalStore (lint bersih)
+- **Verifikasi akhir sesi**: smoke test menemukan bug pageview pertama tersimpan `count: 0` (create tanpa count) — diperbaiki `create: { ...opts, count: 1 }`, diverifikasi 3 panggilan → count 3; data smoke test dibersihkan agar dasbor mulai dari nol yang jujur
 
 **Pakar:** `E35` Organizational Assessment & Psychometrics (150 th) · `E17` Human–Computer Interaction (150 th)
 

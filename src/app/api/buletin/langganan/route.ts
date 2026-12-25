@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       pesan:
-        "Terdaftar. Satu surat berisi doktrin & progress Ny/Pe — tanpa spam, keluar kapan saja satu klik.",
+        "Terdaftar. Satu surat berisi doktrin & progress roadmap — tanpa spam, keluar kapan saja satu klik.",
     });
   } catch {
     await catatErrorSafely("buletin-langganan gagal", ip);

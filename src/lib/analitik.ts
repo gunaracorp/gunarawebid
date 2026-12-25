@@ -144,7 +144,7 @@ export async function catatPageView(opts: {
         device: opts.device,
       },
     },
-    create: opts,
+    create: { ...opts, count: 1 },
     update: { count: { increment: 1 } },
   });
 }
