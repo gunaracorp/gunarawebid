@@ -5,12 +5,26 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.8` (Day 8 selesai)
-- **Fase aktif:** Fase 1 — Fondasi & Tata Kelola (Day 1–9)
-- **Progres:** 8/99 hari
+- **Versi saat ini:** `v1.3.0.9` (Day 9 selesai — **FASE 1 TUNTAS**)
+- **Fase aktif:** Fase 2 — Otoritas Domain & Produksi (Day 10–18)
+- **Progres:** 9/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #009 · Day 09 · Jum 25 Des 2026 · `v1.3.0.8 → v1.3.0.9`
+
+**Judul:** Backup, DR & Credential Vault — Fase 1 Fondasi Tuntas (BUILD: resilience)
+
+**Hasil:**
+- **`scripts/backup.sh`** — satu arsip harian: salinan aman SQLite (sqlite3 .backup bila tersedia), dump konten JSON (`scripts/dump-cms.ts`: artikel+blok, kategori, tag, pengaturan, meta media), manifest SHA-256, retensi otomatis 30 hari; env terdeteksi dari env proses > .env.local
+- **`scripts/restore.sh` — latihan restore nyata, bukan teori**: verifikasi checksum → ekstrak → database lama diamankan `.pra-restore` → pulihkan → ping Prisma hijau; **teruji roundtrip**: 3 artikel, 3 kategori pulih utuh
+- **Runbook DR satu halaman** (`docs/ops/runbook-dr.md`): RPO ≤ 24 jam, RTO ≤ 30 menit, inventaris 6 aset berurut prioritas, prosedur 5 langkah yang bisa disalin-tempel, jadwal cron 02:00 WIB + rule 3-2-1, checklist latihan bulanan/kuartalan
+- **Vault checklist** (`docs/ops/vault-checklist.md`): aturan main G-DOS (satu vault, nol secret di repo), inventaris 7 kredensial + jadwal rotasi, audit kuartalan, playbook kebocoran 15 menit; `.env.example` ditambahkan (nama variabel tanpa nilai)
+- **Skrip bantu**: `bun run backup`, `bun run restore`, `bun run test` (unit test analitik)
+- **Fase 1 (Day 1–9) dinyatakan tuntas**: fondasi tata kelola, analitik, keamanan, performa, observabilitas, dan resiliensi sudah hidup — siap menaik ke Fase 2 Otoritas Domain & Produksi
+
+**Pakar:** `A10` Infrastructure & Operations Architecture (150 th) · `E46` Design QA & Governance Lead (150 th)
 
 ### #008 · Day 08 · Jum 25 Des 2026 · `v1.3.0.7 → v1.3.0.8`
 

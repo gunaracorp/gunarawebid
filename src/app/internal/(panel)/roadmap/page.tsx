@@ -18,7 +18,7 @@ const FASE = [
   { fase: "F10", hari: "93–99", periode: "21 Feb – 27 Feb 2027", fokus: "Peluncuran Peradaban v2.0.0.0", lapis: "L07 — Waktu", target: "v2.0.0.99" },
 ];
 
-const HARI_SELESAI = 8; // Day 8 ✅ (observabilitas) — sinkron WORKLOG.md
+const HARI_SELESAI = 9; // Day 9 ✅ (backup/DR) — FASE 1 TUNTAS — sinkron WORKLOG.md
 const HARI_TOTAL = 99;
 
 export default function InternalRoadmapPage() {
@@ -93,7 +93,7 @@ export default function InternalRoadmapPage() {
             </thead>
             <tbody>
               {FASE.map((f, i) => {
-                const selesai = i === 0; // F1 hari 5 selesai — Day 5 ✅
+                const selesai = i === 0; // F1 tuntas hari 9 — FASE 1 ✅
                 return (
                   <tr
                     key={f.fase}

@@ -68,3 +68,6 @@ prompt
 
 # vault dokumen rahasia — tidak pernah masuk repo
 /internal-vault/
+
+# artefak backup lokal (Day 09)
+/backups/
