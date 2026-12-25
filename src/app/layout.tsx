@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/gunara/theme-provider";
 import { AnalitikPelacak } from "@/components/gunara/analitik-pelacak";
 import { ConsentBanner } from "@/components/gunara/consent-banner";
 import { ErrorPelacak } from "@/components/gunara/error-pelacak";
+import { RegistrasiSw } from "@/components/gunara/sw-registrasi";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -139,6 +140,7 @@ export default function RootLayout({
         <AnalitikPelacak />
         <ErrorPelacak />
         <ConsentBanner />
+        <RegistrasiSw />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

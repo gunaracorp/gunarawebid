@@ -5,12 +5,25 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.15` (Day 15 selesai)
+- **Versi saat ini:** `v1.4.0.16` (Day 16 selesai)
 - **Fase aktif:** Fase 2 — Otoritas Domain & Produksi (Day 10–18)
-- **Progres:** 15/99 hari
+- **Progres:** 16/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #016 · Day 16 · Jum 25 Des 2026 · `v1.3.0.15 → v1.4.0.16`
+
+**Judul:** PWA Baseline — Situs Bisa Dipasang, Menyapa Walau Offline (MINOR: kemampuan baru)
+
+**Hasil:**
+- **Manifest PWA** (`src/app/manifest.ts`): nama lengkap + short_name Gunara, warna navy #060d1f, display standalone, 5 ikon (3 standar + 2 maskable), 3 shortcut pintas (Metodologi, Jurnal, Kalkulator UMEA) — id/start_url/scope terkunci ke satu domain
+- **Service worker** (`public/sw.js`): navigasi network-first dengan fallback `/offline`, aset build ber-hash + ikon + brand cache-first (immutable), endpoint `/api/*` tidak pernah di-cache, cache per-versi dibersihkan otomatis saat rilis baru
+- **Halaman offline** (`/offline`) bergaya terminal G-DOS: panel status (status OFFLINE · cache TERSEDIA · strategi network-first), tombol coba lagi, tautan beranda; noindex + tidak masuk sitemap; precache saat instalasi SW sehingga selalu muncul walau nol jaringan
+- **Registrasi progresif** (`sw-registrasi.tsx`): hanya produksi (dev bebas cache), setelah event load, kegagalan dibungkam — PWA bonus, bukan syarat hidup
+- **Installability siap Lighthouse**: manifest + ikon maskable 192/512 + service worker fetch handler + start_url — syarat dasar PWA terpenuhi
+
+**Pakar:** `D30` PWA & Offline-First Engineering (150 th) · `D28` Mobile Web Specialist (150 th)
 
 ### #015 · Day 15 · Jum 25 Des 2026 · `v1.3.0.14 → v1.3.0.15`
 
