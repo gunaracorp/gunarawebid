@@ -5,12 +5,28 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.6` (Day 6 selesai)
+- **Versi saat ini:** `v1.3.0.7` (Day 7 selesai)
 - **Fase aktif:** Fase 1 — Fondasi & Tata Kelola (Day 1–9)
-- **Progres:** 6/99 hari
+- **Progres:** 7/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #007 · Day 07 · Jum 25 Des 2026 · `v1.3.0.6 → v1.3.0.7`
+
+**Judul:** Anggaran Performa — Konstitusi Kecepatan Tertanam di CI (BUILD: perf budget)
+
+**Hasil:**
+- **`tools/budget.py` — pengukur anggaran gzip riil** (bukan klaim): TOTAL_JS_GZ, CHUNK_MAKS_GZ (proxy first-load < 170 KB), CSS_GZ, FONT_GZ, blacklist aset publik > 300 KB, daftar 10 chunk terbesar untuk pemburuan regressi, catatan historis ke `tools/budget-results.json`
+- **Hasil pengukuran Day 07**: total JS 368,2 KB gzip (budget 900) · chunk terbesar 68,3 KB (budget 170) · CSS 22,7 KB (budget 120) · font 205,2 KB (budget 450) — **semua lulus**
+- **CI terkunci**: step `Performance budget` masuk workflow setelah build — regressi ukuran tidak bisa naik ke main diam-diam (exit 1 menahan deploy)
+- **`next.config.ts` diperketat**: `images.formats` AVIF+WebP (30–50% lebih kecil dari JPEG), `poweredByHeader: false` (satu header identitas kurang bagi pemindai)
+- **Font sudah hemat sejak awal**: next/font self-hosted subset latin (Sora+Manrope+JetBrains) — 205 KB gzip total untuk 3 keluarga, tanpa layout shift
+- **Skrip baru**: `bun run budget` — ukur ulang kapan saja, format laporan identik dengan contrast.py
+- **Keputusan framer-motion dipertahankan**: animasi kunci hero memakai transform/opacity saja (GPU-composited), `useReducedMotion` aktif — penggantian ke CSS murni menurunkan kualitas interaksi tanpa gain signifikan (68 KB chunk terbesar sudah di bawah budget 170 KB)
+- **Verifikasi:** budget script diuji terhadap build baseline (exit 0), lint hijau
+
+**Pakar:** `D33` Performance Engineering (150 th) · `D31` Web Security & Defense (150 th)
 
 ### #006 · Day 06 · Jum 25 Des 2026 · `v1.3.0.5 → v1.3.0.6`
 
