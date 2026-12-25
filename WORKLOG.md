@@ -5,12 +5,28 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.7` (Day 7 selesai)
+- **Versi saat ini:** `v1.3.0.8` (Day 8 selesai)
 - **Fase aktif:** Fase 1 — Fondasi & Tata Kelola (Day 1–9)
-- **Progres:** 7/99 hari
+- **Progres:** 8/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #008 · Day 08 · Jum 25 Des 2026 · `v1.3.0.7 → v1.3.0.8`
+
+**Judul:** Observabilitas & Error Budget — Situs Punya Mata (BUILD: observability)
+
+**Hasil:**
+- **Log error di database** (`LogError`): sidang = fingerprint SHA-256(pesan+kepala stack) — error berulang menaikkan hitung, bukan menduplikasi baris; rilis dilabeli dari sumber kebenaran tunggal `src/lib/versi.ts`
+- **Tiga jalur masuk**: pelacak klien (`window.onerror` + `unhandledrejection` → sendBeacon, maks 10/muat halaman), error boundary publik `app/error.tsx` bergaya terminal G-DOS dengan tombol coba ulang, dan `catatError()` server-side
+- **API `/api/log-error`**: rate limit 20/menit/IP, tanpa cookie/IP/identitas — operasi esensial di luar persetujuan analitik (dijamin privasi)
+- **Health endpoint naik kelas** (`/api`): ping database nyata dengan latensi, uptime proses, versi, status komponen — HTTP 503 saat DB mati sehingga siap dimonitor uptime eksternal
+- **Dasbor `/internal/observabilitas`**: bar error budget (SEHAT/WASPADA/WAR ROOM), kartu status DB dengan latensi ping, grafik error 14 hari, daftar 25 sidang terbaru dengan stack dipangkas
+- **Kebijakan error budget tertulis** (`docs/ops/error-budget.md`): SLO 99,9% → 50 error/30 hari, tabel ambang-tindakan, prosedur war room 60 menit, jaminan privasi
+- **Sumber versi tunggal** (`src/lib/versi.ts`): footer publik, footer internal, health endpoint, label rilis error — satu tempat mengubah, semua mengikuti
+- **Verifikasi:** lint hijau; smoke test health + error logging di akhir sesi
+
+**Pakar:** `E46` Design QA & Governance Lead (150 th) · `E43` Data & Analytics Engineering (150 th) · `D31` Web Security & Defense (150 th)
 
 ### #007 · Day 07 · Jum 25 Des 2026 · `v1.3.0.6 → v1.3.0.7`
 

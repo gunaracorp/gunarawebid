@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, LogOut, Palette, FileLock2, Route, LayoutDashboard, Newspaper, Command, BarChart3 } from "lucide-react";
+import { Home, LogOut, Palette, FileLock2, Route, LayoutDashboard, Newspaper, Command, BarChart3, Activity } from "lucide-react";
 import { GunaraMonogram } from "@/components/gunara/site-header";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ const TABS = [
   { href: "/internal", label: "Dashboard", icon: LayoutDashboard },
   { href: "/internal/cms", label: "CMS", icon: Newspaper },
   { href: "/internal/analitik", label: "Analitik", icon: BarChart3 },
+  { href: "/internal/observabilitas", label: "Observabilitas", icon: Activity },
   { href: "/internal/identitas", label: "Identitas", icon: Palette },
   { href: "/internal/dokumen", label: "Dokumen", icon: FileLock2 },
   { href: "/internal/roadmap", label: "Roadmap", icon: Route },

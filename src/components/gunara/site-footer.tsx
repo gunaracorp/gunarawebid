@@ -3,6 +3,7 @@ import { GunaraMonogram, SiteHeader } from "@/components/gunara/site-header";
 import { NAV_LINKS, EKOSISTEM_LINKS } from "@/components/gunara/nav-links";
 import { ScrollProgress } from "@/components/gunara/scroll-progress";
 import { BackToTop } from "@/components/gunara/back-to-top";
+import { VERSI } from "@/lib/versi";
 
 /** Tautan dokumen legal & bantuan — standar situs internasional. */
 const LEGAL_LINKS = [
@@ -111,7 +112,7 @@ export function SiteFooter() {
           <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span>© 2026 Gugun Gunara. Seluruh hak cipta.</span>
             <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-muted-foreground">
-              v1.3.0.7 · GUNARA-OS
+              {VERSI} · GUNARA-OS
             </span>
           </p>
           <p className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">

@@ -18,7 +18,7 @@ const FASE = [
   { fase: "F10", hari: "93–99", periode: "21 Feb – 27 Feb 2027", fokus: "Peluncuran Peradaban v2.0.0.0", lapis: "L07 — Waktu", target: "v2.0.0.99" },
 ];
 
-const HARI_SELESAI = 5; // Day 5 ✅ (analitik privasi-first) — sinkron WORKLOG.md
+const HARI_SELESAI = 8; // Day 8 ✅ (observabilitas) — sinkron WORKLOG.md
 const HARI_TOTAL = 99;
 
 export default function InternalRoadmapPage() {
@@ -68,7 +68,7 @@ export default function InternalRoadmapPage() {
             />
           </div>
           <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-[#5c87b8]">
-            POSISI: FASE 1 · HARI 5 SELESAI ✅ · BERIKUTNYA HARI 8 — OBSERVABILITAS & ERROR BUDGET
+            POSISI: FASE 1 · HARI 5 SELESAI ✅ · BERIKUTNYA HARI 9 — BACKUP, DR & CREDENTIAL VAULT
           </p>
         </div>
       </section>

@@ -190,3 +190,22 @@ model AnalitikEvent {
   @@unique([name, day, path, detail])
   @@index([day])
 }
+
+/// Log error teragregasi — observabilitas tanpa Sentry (Day 08).
+/// Sidang = fingerprint (hash pesan+stack) sehingga error berulang naikkan
+/// hitung, bukan menduplikasi baris — daftar tetap pendek dan mudah dibaca.
+model LogError {
+  id       String   @id @default(cuid())
+  sidang   String   @unique
+  /// client | api | server
+  sumber   String   @default("client")
+  pesan    String
+  stack    String?
+  url      String?
+  rilis    String   @default("dev")
+  day      String
+  hitung   Int      @default(1)
+  terakhir DateTime @updatedAt
+
+  @@index([day])
+}

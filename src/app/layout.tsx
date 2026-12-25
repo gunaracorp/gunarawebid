@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/gunara/theme-provider";
 import { AnalitikPelacak } from "@/components/gunara/analitik-pelacak";
 import { ConsentBanner } from "@/components/gunara/consent-banner";
+import { ErrorPelacak } from "@/components/gunara/error-pelacak";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -131,6 +132,7 @@ export default function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
         <Toaster />
         <AnalitikPelacak />
+        <ErrorPelacak />
         <ConsentBanner />
         <script
           type="application/ld+json"
