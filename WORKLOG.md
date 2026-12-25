@@ -5,12 +5,34 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.9` (Day 9 selesai — **FASE 1 TUNTAS**)
+- **Versi saat ini:** `v1.3.0.15` (Day 15 selesai)
 - **Fase aktif:** Fase 2 — Otoritas Domain & Produksi (Day 10–18)
-- **Progres:** 9/99 hari
+- **Progres:** 15/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #015 · Day 15 · Jum 25 Des 2026 · `v1.3.0.14 → v1.3.0.15`
+
+**Judul:** Ikon Aplikasi & Favicon Lengkap — Tajam di Setiap Layar (BUILD: identity)
+
+**Hasil:**
+- **`scripts/build_icons.ts`** — merasterisasi `gunara-mark.svg` (sumber tunggal identitas) jadi 6 ikon tajam: 96/192/512 standar, 192/512 maskable (mark 78% di kanvas navy penuh, aman untuk mask apa pun), apple-touch 180 (full-bleed, iOS memotong sendiri)
+- **Metadata ikon dilengkapi** (layout): SVG + PNG fallback 96/192 untuk icon, apple-touch untuk iOS — tab browser, bookmark, homescreen, task switcher semuanya kena brand
+- **Verifikasi rasterisasi**: sharp menghasilkan 6 berkas, dimensi benar (512/192/180), warna navy-amber utuh (508 warna unik — bukan render kosong)
+
+**Pakar:** `C22` Iconography & Visual Systems (150 th) · `D27` Cross-Platform Design Engineering (150 th)
+
+### #014 · Day 14 · Jum 25 Des 2026 · `v1.3.0.9 → v1.3.0.14`
+
+**Judul:** OG Image Generator Dinamis — Semua Tautan Memancarkan Brand (BUILD: social identity)
+
+**Hasil:**
+- **Templat OG bersama** (`src/lib/og-template.tsx`): satu bahasa visual dengan generator OG artikel CMS — bingkai blueprint ganda, monogram, kicker mono, DNA formula amber di kaki gambar
+- **8 rute statis digambar saat build** (nol biaya runtime): beranda, metodologi, layanan, ekosistem, jurnal, tentang, kontak, FAQ — via `opengraph-image.tsx` App Router; Twitter Card otomatis ikut
+- **Hasil**: setiap tautan gunara.web.id yang dibagikan ke WhatsApp/X/LinkedIn/Facebook memunculkan kartu brand navy-amber — bukan screenshot kosong
+
+**Pakar:** `C19` Social Media Engineering (150 th) · `E40` Brand Identity Design (150 th)
 
 ### #009 · Day 09 · Jum 25 Des 2026 · `v1.3.0.8 → v1.3.0.9`
 
