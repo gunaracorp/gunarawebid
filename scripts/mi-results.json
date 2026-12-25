@@ -2,13 +2,13 @@
   "hari": 45,
   "versi": "v1.7.0.45",
   "ringkasan": {
-    "berkas_tsx": 137,
+    "berkas_tsx": 138,
     "elemen_interaktif": 105,
     "hover": 302,
     "active": 63,
     "fokus": 252,
     "disabled": 59,
-    "berkas_mi": 17,
+    "berkas_mi": 18,
     "durasi_liar": 0,
     "fokus_gagal": 0
   },
@@ -989,6 +989,24 @@
       "disabled": 2,
       "mi_utilities": [
         "mi-ring"
+      ],
+      "durasi_terpakai": [
+        "150"
+      ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/components/gunara/dna-scroll-story.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [
+        "mi-pop"
       ],
       "durasi_terpakai": [
         "150"

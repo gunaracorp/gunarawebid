@@ -5,12 +5,26 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.45` (Day 45 selesai — Pass Mikro-Interaksi)
+- **Versi saat ini:** `v1.7.0.46` (Day 46 selesai — Scroll Storytelling Hero)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 45/99 hari
+- **Progres:** 46/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #046 · Day 46 · Sab 26 Des 2026 · `v1.7.0.45 → v1.7.0.46`
+
+**Judul:** Scroll Storytelling Hero — Formula DNA Jadi Narasi yang Bergerak (BUILD: choreography)
+
+**Hasil:**
+- **Panggung sinematik 420vh** di beranda (`dna-scroll-story.tsx`, di antara Hero & Philosophy): layar sticky memegang orientasi, sembilan panggung bertukar di tempat mengikuti `useScroll` + `useTransform` — gulir adalah sudut pandang, bukan tombol play
+- **Koreografi V→K→A→D→P→S→M→L→E** per panggung: huruf raksasa + label + makna satu kalimat (GERBANG BUKTI → WARNA DI DUNIA), crossfade ±6% progres, geser 28px→0→−28px searah gulir, huruf hantu latar bernapas (scale 0,985→1,07) — rantai 9 simpul di atas menyala berurutan dengan **garis koneksi yang tergambar** (scaleX sumbu amber 0→1), ponsel menukar rantai dengan 9 titik progres
+- **GPU-only penuh**: hanya transform & opacity terikat MotionValue di atribut style — nol re-layout; re-render maksimal 8 kali sepanjang 420vh (satu kali per pindah panggung via `useMotionValueEvent`, sisanya di luar React); kelas Tailwind transform tidak boleh menumpang di elemen `motion.*` yang mengikat transform (huruf hantu memakai `y: "-50%"`)
+- **Tiga lantai jatuh anggun**: tanpa JS / gagal hidrasi / `prefers-reduced-motion` → `StaticStory` linimasa 9 kartu lengkap dari HTML server — narasi utuh untuk perayap SEO tanpa satu huruf hilang; 9 panggung tetap di DOM pada versi animasi (pembaca layar menyusuri linier), dekorasi `aria-hidden`
+- **Auditor statis `scripts/audit_scroll_story.py`** — penegak kaidah kinerja gulir: daftar putih GPU (opacity + keluarga transform) untuk berkas `useScroll/useSpring/useTransform`, larangan properti layout di semua objek gerak `motion.*` + CSS transition/keyframes, kontrak fallback statis & reduced-motion, anggaran trek 300–450vh, koreografi 9 huruf berurutan; riwayat `scripts/scroll-results.json` — hasil akhir **LULUS: nol temuan** (parser kunci sadar shorthand & kutip, diuji sintetis: width/height/left tertangkap, div biasa dikecualikan)
+- **Spesifikasi terkunci** `docs/brand/scroll-story.md`: anatomi panggung (420vh, jendela 1/9, ramp ±6%), kontrak kinerja & aksesibilitas tiga lantai, tabel koreografi 9 panggung, Do/Don't tata kelola, prosedur eksekusi ulang
+
+**Pakar:** `D29` Interaction Design Systems (150 th) · `C19` Creative Director (150 th)
 
 ### #045 · Day 45 · Jum 25 Des 2026 · `v1.7.0.44 → v1.7.0.45`
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, Landmark, Map, Microscope, Route } from "lucide-react";
 import { PublicShell } from "@/components/gunara/site-footer";
 import { Hero } from "@/components/gunara/hero";
+import { DnaScrollStory } from "@/components/gunara/dna-scroll-story";
 import { Philosophy } from "@/components/gunara/philosophy";
 import { ContactCta } from "@/components/gunara/contact-cta";
 import { SectionHeading } from "@/components/gunara/section-heading";
@@ -48,6 +49,7 @@ export default function Home() {
   return (
     <PublicShell>
       <Hero />
+      <DnaScrollStory />
       <Philosophy />
 
       <section

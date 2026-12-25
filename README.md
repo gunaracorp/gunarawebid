@@ -64,6 +64,7 @@
 
 - **Personal Command Center** — satu halaman memetakan seluruh ekosistem digital: metodologi, ekosistem domain, dan sistem identitas.
 - **DNA Formula Interaktif** — rumus `V → K → A → D → P → S → M → L → E` di hero dengan animasi reveal bertahap.
+- **Scroll Storytelling Hero** — panggung sinematik 420vh: sembilan huruf DNA berurutan dengan garis koneksi yang tergambar (`useScroll + useTransform`), animasi GPU-only (transform & opacity), dan fallback statis penuh tanpa JS/reduced-motion; audit statis `audit_scroll_story.py` menolak animasi properti layout (Day 46).
 - **Command Palette ⌘K Ganda** — palet publik (seluruh situs + alat + artikel jurnal) dan palet internal (CMS + dasbor) — satu gaya terminal G-DOS, dua wilayah.
 - **Suite Alat Interaktif** — Kalkulator Tier UMEA, UWA-7 Explorer (checklist tersimpan), dan Self-Assessment Maturity Digital: gratis, jalan di peramban, tanpa kirim data.
 - **Analitik Privasi-First** — tanpa cookie: IP di-hash garam harian, 14 event konversi terukur, dasbor internal + ekspor CSV; banner persetujuan GDPR/UU PDP dua pilihan.
@@ -315,7 +316,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.7.0.45` · Day 45 (Pass Mikro-Interaksi — fisika spring & audit state interaktif) dieksekusi forward · Progres 45/99 hari.
+**Status saat ini:** `v1.7.0.46` · Day 46 (Scroll Storytelling Hero — koreografi DNA, garis tergambar, fallback statis) dieksekusi forward · Progres 46/99 hari.
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.
@@ -356,6 +357,7 @@ seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/
 - [x] Command palette publik ⌘K (Day 41)
 - [x] Suite alat interaktif UMEA/UWA-7/asesmen (Day 42–44)
 - [x] Pass mikro-interaksi: motion token + spring + audit statis (Day 45)
+- [x] Scroll storytelling hero: koreografi DNA + garis tergambar + fallback statis (Day 46)
 - [ ] Foto profil resmi menggantikan placeholder (terjadwal ulang di roadmap 99 hari)
 - [ ] Halaman Gunara OS di juraganwebsite.web.id → Day 73
 - [ ] Multi-bahasa (id / en) via `next-intl` → Day 29

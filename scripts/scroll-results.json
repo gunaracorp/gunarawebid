@@ -1,0 +1,69 @@
+{
+  "hari": 46,
+  "fase": "F5 — Pengalaman Interaktif",
+  "hasil": "LULUS",
+  "temuan_keras": 0,
+  "jumlah_binding_gerak": 6,
+  "berkas_scroll_driven": [
+    {
+      "berkas": "src/components/gunara/dna-scroll-story.tsx",
+      "scroll_driven": true,
+      "jumlah_objek_gerak": 5,
+      "properti": [
+        "opacity",
+        "scale",
+        "scaleX",
+        "scaleY",
+        "y"
+      ],
+      "temuan": []
+    },
+    {
+      "berkas": "src/components/gunara/scroll-progress.tsx",
+      "scroll_driven": true,
+      "jumlah_objek_gerak": 1,
+      "properti": [
+        "scaleX"
+      ],
+      "temuan": []
+    }
+  ],
+  "berkas_motion_lain": [
+    {
+      "berkas": "src/components/gunara/back-to-top.tsx",
+      "scroll_driven": false,
+      "jumlah_objek_gerak": 0,
+      "properti": [],
+      "temuan": []
+    },
+    {
+      "berkas": "src/components/gunara/hero.tsx",
+      "scroll_driven": false,
+      "jumlah_objek_gerak": 0,
+      "properti": [],
+      "temuan": []
+    },
+    {
+      "berkas": "src/components/gunara/reveal.tsx",
+      "scroll_driven": false,
+      "jumlah_objek_gerak": 0,
+      "properti": [],
+      "temuan": []
+    }
+  ],
+  "globals_css": {
+    "berkas": "src/app/globals.css",
+    "temuan": []
+  },
+  "kontrak_cerita": {
+    "berkas": "src/components/gunara/dna-scroll-story.tsx",
+    "tinggi_trek_vh": 420,
+    "jumlah_panggung": 9,
+    "kontrak": {
+      "reduced_motion": true,
+      "fallback_statis_tanpa_js": true,
+      "gpu_only": true
+    },
+    "temuan": []
+  }
+}
