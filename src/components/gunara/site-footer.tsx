@@ -69,7 +69,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)]"
+                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </Link>
@@ -89,7 +89,7 @@ export function SiteFooter() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground transition-colors hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)]"
+                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </a>
@@ -107,7 +107,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)]"
+                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </Link>

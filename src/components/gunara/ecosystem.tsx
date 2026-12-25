@@ -149,11 +149,11 @@ export function Ecosystem() {
                 href={e.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/60 hover:shadow-xl hover:shadow-amber-500/5"
+                className="group mi-lift mi-ring flex h-full flex-col rounded-2xl border border-border bg-card p-6 hover:border-[var(--gn-amber-500)]/60"
                 aria-label={`${e.nama} (${e.domain}) — ${e.peran}`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-[var(--gn-amber-700)] transition-colors group-hover:bg-[var(--gn-amber-500)] group-hover:text-[var(--gn-navy-900)] dark:text-[var(--gn-amber-400)]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-[var(--gn-amber-700)] transition-transform duration-150 ease-[var(--ease-spring)] group-hover:scale-110 group-hover:bg-[var(--gn-amber-500)] group-hover:text-[var(--gn-navy-900)] dark:text-[var(--gn-amber-400)]">
                     <e.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <span
@@ -179,9 +179,9 @@ export function Ecosystem() {
                 </p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>
 
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/80 transition-colors group-hover:text-[var(--gn-amber-700)] dark:group-hover:text-[var(--gn-amber-400)]">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/80 transition-colors duration-150 group-hover:text-[var(--gn-amber-700)] dark:group-hover:text-[var(--gn-amber-400)]">
                   Kunjungi
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  <ExternalLink className="h-3.5 w-3.5 transition-transform duration-150 ease-[var(--ease-spring)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                 </span>
               </a>
               ) : (

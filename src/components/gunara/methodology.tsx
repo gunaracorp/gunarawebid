@@ -95,9 +95,9 @@ function UmeaPanel() {
         {HUKUM_BESAR.map((h) => (
           <div
             key={h.title}
-            className="flex gap-4 rounded-2xl border border-border bg-card p-5"
+            className="mi-lift group/hukum flex gap-4 rounded-2xl border border-border bg-card p-5 hover:border-[var(--gn-amber-500)]/50"
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-[var(--gn-amber-700)] transition-transform duration-150 ease-[var(--ease-spring)] group-hover/hukum:scale-110 dark:text-[var(--gn-amber-400)]">
               <h.icon className="h-5 w-5" aria-hidden />
             </span>
             <div>
@@ -112,7 +112,7 @@ function UmeaPanel() {
             {FUNGSI_KRITIS.map((f) => (
               <span
                 key={f}
-                className="rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground"
+                className="mi-pop rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground"
               >
                 {f}
               </span>
@@ -131,7 +131,7 @@ function UmeaPanel() {
           {TINGKAT_ORG.map((t, i) => (
             <li
               key={t.kode}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
+              className="mi-lift flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
             >
               <span
                 className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold text-[var(--gn-navy-900)]"
@@ -237,7 +237,7 @@ function GdosPanel() {
           {GDOS_STACK.map((s) => (
             <li
               key={s.nama}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5"
+              className="mi-lift flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5"
             >
               <s.icon className="h-4 w-4 shrink-0 text-[var(--gn-amber-600)] dark:text-[var(--gn-amber-400)]" aria-hidden />
               <span className="min-w-0">
@@ -314,10 +314,10 @@ function Uwa7Panel() {
           {UWA_LAPIS.map((l, i) => (
             <li
               key={l.n}
-              className="flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-[var(--gn-amber-500)]/50"
+              className="mi-lift flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3 hover:border-[var(--gn-amber-500)]/50"
             >
               <span className="font-mono text-xs font-bold text-muted-foreground">{l.n}</span>
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-[var(--gn-amber-700)] transition-transform duration-150 ease-[var(--ease-spring)] hover:scale-110 dark:text-[var(--gn-amber-400)]">
                 <l.icon className="h-4.5 w-4.5" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">

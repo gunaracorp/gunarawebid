@@ -159,7 +159,7 @@ export function Uwa7Explorer() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+            className="mi-ring inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 text-xs font-semibold text-muted-foreground transition-[transform,color,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:text-foreground active:scale-[0.95]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden />
             Mulai ulang
@@ -167,7 +167,7 @@ export function Uwa7Explorer() {
         </div>
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-secondary">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[var(--gn-amber-600)] to-[var(--gn-amber-400)] transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-[var(--gn-amber-600)] to-[var(--gn-amber-400)] transition-[width] duration-300 ease-[var(--ease-out-soft)]"
             style={{ width: `${Math.max(persen, 2)}%` }}
             role="progressbar"
             aria-valuenow={persen}
@@ -190,10 +190,11 @@ export function Uwa7Explorer() {
                 onClick={() => setAktif(i)}
                 aria-current={aktif === i ? "true" : undefined}
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition-colors",
+                  // Day 45 mikro-interaksi: pemilih lapisan memantul saat ditekan
+                  "mi-ring flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 ease-[var(--ease-spring)] active:scale-[0.97]",
                   aktif === i
                     ? "border-[var(--gn-amber-500)]/60 bg-[color-mix(in_srgb,var(--gn-amber-500)_10%,transparent)]"
-                    : "border-border bg-card hover:bg-secondary/40"
+                    : "border-border bg-card hover:bg-secondary/40 hover:border-[var(--gn-amber-500)]/40"
                 )}
               >
                 <span
@@ -241,10 +242,11 @@ export function Uwa7Explorer() {
                     type="button"
                     onClick={() => toggle(kunci)}
                     className={cn(
-                      "flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors",
+                      // Day 45 mikro-interaksi: checklist terasa fisik saat ditekan
+                      "mi-ring flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.01] active:scale-[0.97]",
                       dicentang
                         ? "border-emerald-500/40 bg-emerald-500/5"
-                        : "border-border bg-secondary/30 hover:bg-secondary/60"
+                        : "border-border bg-secondary/30 hover:border-[var(--gn-amber-500)]/40 hover:bg-secondary/60"
                     )}
                     aria-pressed={dicentang}
                   >

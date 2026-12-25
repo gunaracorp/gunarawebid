@@ -112,14 +112,14 @@ export function LegalPageShell({
               <address className="mt-5 grid gap-4 not-italic sm:grid-cols-3">
                 <a
                   href={`mailto:${OPERATOR.email}`}
-                  className="flex items-start gap-3 text-sm text-[var(--gn-navy-900)] transition-opacity hover:opacity-70 dark:text-[#e6eef8]"
+                  className="flex items-start gap-3 text-sm text-[var(--gn-navy-900)] transition-opacity duration-150 hover:opacity-70 dark:text-[#e6eef8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gn-amber-600)] dark:text-[var(--gn-amber-400)]" aria-hidden />
                   <span className="break-all">{OPERATOR.email}</span>
                 </a>
                 <a
                   href={`tel:+6281234514669`}
-                  className="flex items-start gap-3 text-sm text-[var(--gn-navy-900)] transition-opacity hover:opacity-70 dark:text-[#e6eef8]"
+                  className="flex items-start gap-3 text-sm text-[var(--gn-navy-900)] transition-opacity duration-150 hover:opacity-70 dark:text-[#e6eef8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                 >
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gn-amber-600)] dark:text-[var(--gn-amber-400)]" aria-hidden />
                   <span>{OPERATOR.teleponTampil}</span>
@@ -147,7 +147,7 @@ export function LegalPageShell({
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-foreground"
+                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:border-[var(--gn-amber-500)]/60 hover:text-foreground active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                 >
                   {l.label}
                 </Link>

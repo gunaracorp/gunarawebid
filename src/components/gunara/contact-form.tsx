@@ -62,7 +62,7 @@ export function ContactForm() {
 
   const labelCls = "block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground";
   const inputCls =
-    "mt-2 min-h-11 w-full rounded-xl border border-input bg-background px-4 text-sm shadow-sm transition-colors placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)]";
+    "mt-2 min-h-11 w-full rounded-xl border border-input bg-background px-4 text-sm shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/60 focus-visible:border-[var(--gn-amber-500)] focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)] hover:border-[var(--gn-amber-500)]/60";
 
   return (
     <form
@@ -157,7 +157,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "mengirim"}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-70"
+          className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-[transform,box-shadow,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:bg-[var(--gn-amber-400)] hover:shadow-2xl hover:shadow-amber-500/35 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-70"
         >
           {status === "mengirim" ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />

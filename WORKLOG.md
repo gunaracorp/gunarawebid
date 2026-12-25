@@ -5,12 +5,26 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.44` (Day 44 selesai — forward-port dari Fase 5)
+- **Versi saat ini:** `v1.7.0.45` (Day 45 selesai — Pass Mikro-Interaksi)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 44/99 hari
+- **Progres:** 45/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #045 · Day 45 · Jum 25 Des 2026 · `v1.7.0.44 → v1.7.0.45`
+
+**Judul:** Pass Mikro-Interaksi — Setiap Sentuhan Punya Jawaban (BUILD: motion discipline)
+
+**Hasil:**
+- **Motion token Fase 4 aktif di kode** (`globals.css`): tiga durasi `--dur-1/2/3` (150/300/600ms) + tiga kurva `--ease-out-soft/--ease-spring/--ease-standard` — dokumentasi tertanam langsung di token, tidak ada lagi angka durasi ad-hoc di komponen
+- **Lima utility baku `mi-*`**: `.mi-press` (tombol memantul scale 0.96 spring), `.mi-lift` (kartu terangkat -2px + bayangan navy-amber), `.mi-pop` (chip membesar 5%), `.mi-underline` (garis nav tumbuh dari kiri), `.mi-ring` (fokus keyboard amber baku WCAG 2.4.7) — semuanya dimatikan penuh di `prefers-reduced-motion`, warna tetap hidup
+- **Spring physics menyentuh seluruh situs**: `ui/button` (active scale 0.96 + kurva spring bawaan semua varian), `ui/tabs` (trigger scale 0.95), tab metodologi, nav header + tema toggle (ikon berputar), CTA hero/kontak/faq/layanan, 11 kartu ekosistem, 4 kartu prinsip, kartu alat & blog, tangga UMEA, checklist UWA-7, 60 tombol skala asesmen, palet ⌘K ganda, banner persetujuan, form buletin & kontak, back-to-top, topbar internal, login — 63 jawaban `active:*` (sebelumnya 4)
+- **Audit statis `scripts/audit_mikrointeraksi.py`** — pasangan contrast.py/budget.py untuk "rasa": mengukur hover/active/focus/disabled per 137 berkas TSX, menolak durasi di luar token, menyimpan `scripts/mi-results.json`; 8 durasi liar ditemukan & dibereskan (dialog 200→300, sheet 500→600, accordion/nav 200→150, input-otp 1000→600, sidebar ×3, blog 500→300)
+- **26 berkas diberi jawaban fokus keyboard** yang sebelumnya buta (halaman alat/blog/faq/kontak/buletin/error, 6 dasbor internal, komponen CMS, legal-page, topbar, login) — total 252 jawaban fokus (sebelumnya 115); audit akhir **LULUS: nol temuan**, 3 delegasi fokus sah terdaftar (skip-link CSS, ui/tabs, buttonVariants)
+- **Spesifikasi terkunci** `docs/brand/mikrointeraksi.md`: matriks state×komponen, fisika angka (mengapa 0.96, mengapa -2px), kaidah Do/Don't tata kelola, kontrak reduced-motion, prosedur eksekusi ulang hari-hari berikutnya
+
+**Pakar:** `D29` Interaction Design Systems (150 th) · `B16` Privacy & Data Protection (150 th)
 
 ### #044 · Day 44 · Jum 25 Des 2026 · `v1.7.0.43 → v1.7.0.44`
 

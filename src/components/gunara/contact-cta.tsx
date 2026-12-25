@@ -27,7 +27,7 @@ export function ContactCta() {
             href="https://www.gconsultant.web.id"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
+            className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:shadow-2xl hover:shadow-amber-500/35 active:scale-[0.95]"
           >
             <Compass className="h-4 w-4" aria-hidden />
             Konsultasi via GConsultant
@@ -37,7 +37,7 @@ export function ContactCta() {
             href="https://www.digiman.id/gunara-os"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-8 py-3.5 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24]"
+            className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-8 py-3.5 text-sm font-semibold text-[#e6eef8] transition-[transform,color,border-color] duration-150 hover:scale-[1.02] hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24] active:scale-[0.96]"
           >
             <Package className="h-4 w-4" aria-hidden />
             Dapatkan Gunara OS

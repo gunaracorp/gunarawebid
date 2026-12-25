@@ -105,7 +105,7 @@ export function MediaPickerDialog(props: {
             variant="outline"
             disabled={mengunggah}
             onClick={() => inputRef.current?.click()}
-            className="gap-2 border-[#254872] bg-transparent text-[#a9bcd6] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+            className="gap-2 border-[#254872] bg-transparent text-[#a9bcd6] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             {mengunggah ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
             Unggah berkas
@@ -181,7 +181,7 @@ export function MediaPickerDialog(props: {
                         e.stopPropagation();
                         void hapus(m.id);
                       }}
-                      className="absolute right-2 top-2 rounded-lg border border-[#254872] bg-[#060d1f]/90 p-1.5 text-[#5c87b8] opacity-0 transition-opacity hover:border-red-500/60 hover:text-red-300 group-hover:opacity-100"
+                      className="absolute right-2 top-2 rounded-lg border border-[#254872] bg-[#060d1f]/90 p-1.5 text-[#5c87b8] opacity-0 transition-[opacity,color,border-color,transform] duration-150 ease-[var(--ease-spring)] hover:scale-110 hover:border-red-500/60 hover:text-red-300 focus-visible:opacity-100 group-hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

@@ -57,8 +57,8 @@ export function Philosophy() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRINSIP.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
-              <article className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/60 hover:shadow-xl hover:shadow-amber-500/5">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-[var(--gn-amber-700)] transition-colors group-hover:bg-[var(--gn-amber-500)] group-hover:text-[var(--gn-navy-900)] dark:text-[var(--gn-amber-400)]">
+              <article className="group mi-lift relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 hover:border-[var(--gn-amber-500)]/60">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-[var(--gn-amber-700)] transition-transform duration-150 ease-[var(--ease-spring)] group-hover:scale-110 group-hover:bg-[var(--gn-amber-500)] group-hover:text-[var(--gn-navy-900)] dark:text-[var(--gn-amber-400)]">
                   <p.icon className="h-5 w-5" aria-hidden />
                 </span>
                 <h3 className="mt-5 text-lg font-bold leading-snug">{p.title}</h3>

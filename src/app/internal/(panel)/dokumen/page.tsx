@@ -119,7 +119,7 @@ export default async function InternalDokumenPage() {
                 href={`/api/internal/dokumen/${d.slug}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 py-3 text-sm font-bold text-[var(--gn-navy-900)] shadow-lg shadow-amber-500/20 transition-transform hover:scale-[1.02]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 py-3 text-sm font-bold text-[var(--gn-navy-900)] shadow-lg shadow-amber-500/20 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:shadow-xl active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 Buka / Unduh PDF

@@ -63,7 +63,7 @@ export default function AlatPage() {
                 href={a.href}
                 data-ct="cta_klik"
                 data-ctd={`alat-${a.href}`}
-                className="group flex h-full flex-col rounded-3xl border border-border bg-card p-7 shadow-xl shadow-black/5 transition-all hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/50"
+                className="group mi-lift mi-ring flex h-full flex-col rounded-3xl border border-border bg-card p-7 shadow-xl shadow-black/5 hover:border-[var(--gn-amber-500)]/50"
               >
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-secondary text-[var(--gn-amber-600)] dark:text-[var(--gn-amber-400)]">
                   <a.ikon className="h-5 w-5" aria-hidden />

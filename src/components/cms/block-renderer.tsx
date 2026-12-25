@@ -171,7 +171,7 @@ function CtaBand({ block }: { block: Extract<Block, { type: "cta" }> }) {
       {block.text ? <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a9bcd6]">{block.text}</p> : null}
       <a
         href={block.href}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 py-3 font-display text-sm font-bold text-[#060d1f] transition-transform hover:scale-[1.03]"
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 py-3 font-display text-sm font-bold text-[#060d1f] transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:shadow-xl hover:shadow-amber-500/20 active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
       >
         {block.label}
         <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -202,7 +202,7 @@ function EmbedFrame({ block }: { block: Extract<Block, { type: "embed" }> }) {
           href={block.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-4 px-6 py-5 transition-colors hover:bg-[#0a1628]"
+          className="flex items-center justify-between gap-4 px-6 py-5 transition-colors duration-150 hover:bg-[#0a1628] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
         >
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-bold text-[#e6eef8]">

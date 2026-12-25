@@ -99,12 +99,12 @@ export default async function ArtikelPage({ params }: Props) {
       <header className="border-b border-[#1b3455] bg-[#0a1628]">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#5c87b8]">
-            <Link href="/blog" className="hover:text-[var(--gn-amber-400)]">
+            <Link href="/blog" className="hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]">
               JURNAL
             </Link>
             <span aria-hidden>/</span>
             {card.categories[0] ? (
-              <Link href={`/blog?category=${card.categories[0].slug}`} className="hover:text-[var(--gn-amber-400)]">
+              <Link href={`/blog?category=${card.categories[0].slug}`} className="hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]">
                 {card.categories[0].name.toUpperCase()}
               </Link>
             ) : (
@@ -180,7 +180,7 @@ export default async function ArtikelPage({ params }: Props) {
                     <li key={h.anchor}>
                       <a
                         href={`#${h.anchor}`}
-                        className="block text-xs leading-relaxed text-[#a9bcd6] transition-colors hover:text-[var(--gn-amber-400)]"
+                        className="block text-xs leading-relaxed text-[#a9bcd6] transition-colors duration-150 hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                       >
                         {h.text}
                       </a>
@@ -205,7 +205,7 @@ export default async function ArtikelPage({ params }: Props) {
                 <li key={r.id}>
                   <Link
                     href={`/blog/${r.slug}`}
-                    className="group flex h-full flex-col rounded-2xl border border-[#1b3455] bg-[#0a1628] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/60"
+                    className="group mi-lift flex h-full flex-col rounded-2xl border border-[#1b3455] bg-[#0a1628] p-6 hover:border-[var(--gn-amber-500)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {r.categories[0] ? (
                       <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--gn-amber-400)]">

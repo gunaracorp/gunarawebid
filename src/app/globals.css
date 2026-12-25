@@ -103,6 +103,23 @@
   --gn-amber-700: #b45309;
   --gn-amber-800: #92400e;
   --gn-amber-tint: #fff7e6;
+
+  /* == MOTION TOKENS — kaidah gerak Fase 4 (Day 33), dieksekusi Day 45 =======
+     Tiga durasi dan tiga kurva — tidak ada angka ad-hoc di komponen lagi.
+     Durasi:
+     - --dur-1 150ms : umpan balik seketika — press, hover warna, chip, tab
+     - --dur-2 300ms : transisi state — kartu terangkat, menu, dropdown
+     - --dur-3 600ms : gerak sinematik — reveal, hero, angka statistik
+     Kurva:
+     - --ease-out-soft : deceleration halus — gerak MASUK viewport (Reveal)
+     - --ease-spring   : overshoot 12% — tekanan terasa "memantul" (press/pop)
+     - --ease-standard : simetris — pergantian warna & opacity               */
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 600ms;
+  --ease-out-soft: cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dark {
@@ -299,6 +316,91 @@
   stroke: var(--gn-amber-400);
 }
 
+/* == MIKRO-INTERAKSI — Pass Day 45 (Fase 5) ==================================
+   Lima pola dasar yang menghidupkan setiap sentuhan, semuanya lahir dari
+   motion token di atas — komponen tidak boleh menulis durasi/easing sendiri:
+
+   .mi-press     — tombol & tab: memantul saat ditekan (spring, scale 0.96),
+                   sedikit membesar saat hover (1.02) — fisika tombol nyata.
+   .mi-lift      — kartu interaktif: terangkat -2px + bayangan bernuansa
+                   amber saat hover; turun cepat (150ms) saat ditekan.
+   .mi-pop       — chip & ikon kecil: membesar 5% dengan spring, menyusut
+                   5% saat ditekan — untuk elemen ringkas (DNA, badge).
+   .mi-underline — tautan navigasi: garis amber tumbuh dari kiri saat hover
+                   ATAU fokus keyboard (width tetap, hanya scaleX).
+   .mi-ring      — fokus keyboard baku: outline amber 2px offset 2px —
+                   satu wajah fokus untuk seluruh situs (WCAG 2.4.7).        */
+.mi-press {
+  transition:
+    transform var(--dur-1) var(--ease-spring),
+    box-shadow var(--dur-1) var(--ease-standard),
+    background-color var(--dur-1) var(--ease-standard),
+    border-color var(--dur-1) var(--ease-standard),
+    color var(--dur-1) var(--ease-standard);
+}
+.mi-press:hover {
+  transform: scale(1.02);
+}
+.mi-press:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-1);
+}
+
+.mi-lift {
+  transition:
+    transform var(--dur-2) var(--ease-out-soft),
+    box-shadow var(--dur-2) var(--ease-out-soft),
+    border-color var(--dur-2) var(--ease-standard);
+  will-change: transform;
+}
+.mi-lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px -12px rgb(6 13 31 / 0.18),
+    0 4px 14px -6px rgb(245 158 11 / 0.12);
+}
+.mi-lift:active {
+  transform: translateY(0);
+  transition-duration: var(--dur-1);
+}
+
+.mi-pop {
+  transition: transform var(--dur-1) var(--ease-spring);
+}
+.mi-pop:hover {
+  transform: scale(1.05);
+}
+.mi-pop:active {
+  transform: scale(0.94);
+}
+
+.mi-underline {
+  position: relative;
+}
+.mi-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--gn-amber-500);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-2) var(--ease-out-soft);
+  pointer-events: none;
+}
+.mi-underline:hover::after,
+.mi-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.mi-ring:focus-visible {
+  outline: 2px solid var(--gn-amber-500);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .status-dot::after,
   .spin-slow,
@@ -309,6 +411,23 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  /* Pass mikro-interaksi ikut mematuhi preferensi pengguna: semua gerak
+     hilang, umpan balik warna tetap ada (hover/fokus tidak tuli total). */
+  .mi-press,
+  .mi-press:hover,
+  .mi-press:active,
+  .mi-lift,
+  .mi-lift:hover,
+  .mi-lift:active,
+  .mi-pop,
+  .mi-pop:hover,
+  .mi-pop:active,
+  .mi-underline::after,
+  .mi-underline:hover::after,
+  .mi-underline:focus-visible::after {
+    transition: none;
+    transform: none;
   }
 }
 

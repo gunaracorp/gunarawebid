@@ -75,6 +75,7 @@
 - **Anggaran Performa di CI** — tools/budget.py mengukur gzip riil (JS/CSS/font) dan menahan regressi sebelum deploy.
 - **Backup & DR Teruji** — arsip harian + dump JSON + manifest SHA-256, retensi 30 hari, runbook pemulihan satu halaman yang sudah dipraktikkan.
 - **Dual Theme** — mode gelap (default) dan terang dengan transisi halus; token warna terpusat di CSS variables.
+- **Mikro-Interaksi Tersertifikasi** — motion token 150/300/600ms + tiga kurva easing, fisika spring pada tombol/kartu/tab, audit statis `audit_mikrointeraksi.py` menolak durasi liar & elemen tanpa jawaban fokus (Day 45).
 - **Sistem Warna Tersertifikasi** — tabel kontras WCAG riil, dihitung dengan script Python, bukan klaim kosong.
 - **Aksesibilitas** — semantic HTML, skip-link, `aria-labelledby`, dukungan `prefers-reduced-motion`, radiogroup/aria-live di semua form.
 - **Performa** — Next.js 16 Turbopack, React 19, font self-hosted via `next/font` (Sora, Manrope, JetBrains Mono), gambar AVIF/WebP.
@@ -314,7 +315,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.7.0.44` · Day 44 (Suite Alat Interaktif: UMEA/UWA-7/Asesmen) dieksekusi forward · Progres 44/99 hari.
+**Status saat ini:** `v1.7.0.45` · Day 45 (Pass Mikro-Interaksi — fisika spring & audit state interaktif) dieksekusi forward · Progres 45/99 hari.
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.
@@ -354,6 +355,7 @@ seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/
 - [x] Mesin buletin footer→landing→dasbor (Day 25)
 - [x] Command palette publik ⌘K (Day 41)
 - [x] Suite alat interaktif UMEA/UWA-7/asesmen (Day 42–44)
+- [x] Pass mikro-interaksi: motion token + spring + audit statis (Day 45)
 - [ ] Foto profil resmi menggantikan placeholder (terjadwal ulang di roadmap 99 hari)
 - [ ] Halaman Gunara OS di juraganwebsite.web.id → Day 73
 - [ ] Multi-bahasa (id / en) via `next-intl` → Day 29

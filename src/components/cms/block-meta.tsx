@@ -70,7 +70,7 @@ export function BlockInserterMenu({ onPilih }: { onPilih: (t: BlockType) => void
             key={t}
             type="button"
             onClick={() => onPilih(t)}
-            className="group flex items-start gap-3 rounded-xl border border-[#1b3455] bg-[#0a1628] px-3.5 py-3 text-left transition-colors hover:border-[var(--gn-amber-500)]/60 hover:bg-[#060d1f]"
+            className="group flex items-start gap-3 rounded-xl border border-[#1b3455] bg-[#0a1628] px-3.5 py-3 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-spring)] hover:border-[var(--gn-amber-500)]/60 hover:bg-[#060d1f] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#254872] bg-[#060d1f] text-[var(--gn-amber-400)] transition-colors group-hover:border-[var(--gn-amber-500)]/60">
               <Icon className="h-4 w-4" aria-hidden />
@@ -115,7 +115,7 @@ export function SlashList(props: {
               onMouseEnter={() => props.onHover(i)}
               onClick={() => props.onPilih(t)}
               className={cn(
-                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors",
+                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-[background-color,transform] duration-150 ease-[var(--ease-spring)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]",
                 i === props.aktif
                   ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)]"
                   : "hover:bg-[#0a1628]"

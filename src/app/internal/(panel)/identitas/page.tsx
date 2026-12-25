@@ -126,7 +126,7 @@ export default function InternalIdentitasPage() {
           </h2>
           <a
             href="/api/internal/dokumen/papan-identitas"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2 font-mono text-[11px] font-semibold text-[var(--gn-amber-400)] transition-colors hover:border-[var(--gn-amber-500)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2 font-mono text-[11px] font-semibold text-[var(--gn-amber-400)] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden />
             UNDUH PNG
@@ -155,7 +155,7 @@ export default function InternalIdentitasPage() {
               <a
                 href={t.img}
                 download
-                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2 font-mono text-[10px] font-semibold text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2 font-mono text-[10px] font-semibold text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
               >
                 <Download className="h-3 w-3" aria-hidden />
                 MARK SVG
@@ -273,7 +273,7 @@ export default function InternalIdentitasPage() {
           sebagai{" "}
           <a
             href="/api/internal/dokumen/identitas-logo"
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--gn-amber-400)] underline decoration-[var(--gn-amber-500)]/40 underline-offset-4 hover:decoration-[var(--gn-amber-500)]"
+            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--gn-amber-400)] underline decoration-[var(--gn-amber-500)]/40 underline-offset-4 hover:decoration-[var(--gn-amber-500)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             IDENTITAS-LOGO.md <Download className="h-3 w-3" aria-hidden />
           </a>

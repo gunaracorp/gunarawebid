@@ -89,7 +89,7 @@ export function MediaLibraryScreen() {
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={mengunggah}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-transform hover:scale-[1.03] disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.95] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             {mengunggah ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
             Unggah
@@ -149,7 +149,7 @@ export function MediaLibraryScreen() {
                       await navigator.clipboard.writeText(`/api/cms/media/${m.id}`).catch(() => {});
                       toast({ title: "Tautan aset dicopy", description: `/api/cms/media/${m.id}` });
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#254872] px-2.5 py-1 font-mono text-[10px] text-[#a9bcd6] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#254872] px-2.5 py-1 font-mono text-[10px] text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.05] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     <Copy className="h-3 w-3" /> SALIN TAUTAN
                   </button>
@@ -157,7 +157,7 @@ export function MediaLibraryScreen() {
                     type="button"
                     aria-label={`Hapus ${m.filename}`}
                     onClick={() => void hapus(m.id, m.filename)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#254872] px-2.5 py-1 font-mono text-[10px] text-[#5c87b8] hover:border-red-500/60 hover:text-red-300"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#254872] px-2.5 py-1 font-mono text-[10px] text-[#5c87b8] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.05] hover:border-red-500/60 hover:text-red-300 active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     <Trash2 className="h-3 w-3" /> HAPUS
                   </button>

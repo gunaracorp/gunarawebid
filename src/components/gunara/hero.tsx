@@ -139,7 +139,7 @@ export function Hero() {
               {DNA_FORMULA.map((k, i) => (
                 <span key={k} className="flex items-center gap-1.5">
                   <span
-                    className="inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-[#1b3455] bg-[#0a1628]/80 px-2 font-mono text-xs font-semibold text-[#fbbf24]"
+                    className="mi-pop inline-flex h-8 min-w-8 cursor-help items-center justify-center rounded-md border border-[#1b3455] bg-[#0a1628]/80 px-2 font-mono text-xs font-semibold text-[#fbbf24] transition-colors duration-150 hover:border-[#254872] hover:bg-[#12233d]/90"
                     title={DNA_LABELS[k]}
                   >
                     {k}
@@ -161,16 +161,16 @@ export function Hero() {
                 href="/metodologi"
                 data-ct="cta_klik"
                 data-ctd="hero-metodologi"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-7 text-sm font-bold text-[#0a1628] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
+                className="mi-ring group inline-flex h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-7 text-sm font-bold text-[#0a1628] shadow-xl shadow-amber-500/25 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:shadow-2xl hover:shadow-amber-500/35 active:scale-[0.95]"
               >
                 Jelajahi Metodologi
-                <ArrowRight className="h-4 w-4" aria-hidden />
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-spring)] group-hover:translate-x-0.5" aria-hidden />
               </a>
               <a
                 href="/ekosistem"
                 data-ct="cta_klik"
                 data-ctd="hero-ekosistem"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24]"
+                className="mi-ring inline-flex h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 text-sm font-semibold text-[#e6eef8] transition-[transform,color,border-color,background-color] duration-150 hover:scale-[1.02] hover:border-[var(--gn-amber-500)] hover:bg-[#0a1628] hover:text-[#fbbf24] active:scale-[0.96]"
               >
                 Masuk Ekosistem
               </a>
@@ -203,9 +203,9 @@ export function Hero() {
                 {OS_LAYERS.map((layer) => (
                   <li
                     key={layer.name}
-                    className="flex items-center gap-3 rounded-xl border border-transparent bg-[#060d1f]/60 px-4 py-3 transition-colors hover:border-[#254872]"
+                    className="group/l flex items-center gap-3 rounded-xl border border-transparent bg-[#060d1f]/60 px-4 py-3 transition-colors duration-150 hover:border-[#254872]"
                   >
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1b3455] bg-[#0a1628] text-[var(--gn-amber-400)]">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1b3455] bg-[#0a1628] text-[var(--gn-amber-400)] transition-transform duration-150 ease-[var(--ease-spring)] group-hover/l:scale-110">
                       <layer.icon className="h-4 w-4" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">

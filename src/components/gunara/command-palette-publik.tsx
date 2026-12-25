@@ -238,7 +238,8 @@ export function CommandPalettePublik() {
                   onMouseEnter={() => setIdx(i)}
                   onClick={() => pilih(item)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors",
+                    // Day 45 mikro-interaksi: tekan item memantul, fokus terlihat
+                    "flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left transition-[background-color,transform] duration-150 ease-[var(--ease-spring)] active:scale-[0.98] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]",
                     i === idxAman ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)]" : "hover:bg-[#0a1628]"
                   )}
                 >

@@ -81,7 +81,7 @@ export default function KontakPage() {
                   {k.href ? (
                     <a
                       href={k.href}
-                      className="mt-1.5 break-all text-base font-bold transition-colors hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)]"
+                      className="mt-1.5 break-all text-base font-bold transition-colors duration-150 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                     >
                       {k.nilai}
                     </a>

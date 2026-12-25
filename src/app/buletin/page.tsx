@@ -122,7 +122,7 @@ export default async function BuletinPage({
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               Arsip publik dibuka setelah 5 edisi pertama terkirim. Sementara itu, catatan mingguan
-              yang setara tersedia di <a href="/blog" className="underline underline-offset-2">Jurnal</a>.
+              yang setara tersedia di <a href="/blog" className="underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]">Jurnal</a>.
             </p>
           </div>
         </Reveal>

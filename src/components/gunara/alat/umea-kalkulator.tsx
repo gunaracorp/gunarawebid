@@ -105,7 +105,10 @@ export function KalkulatorUmea() {
             <label htmlFor="umea-orang" className="text-sm font-semibold">
               Jumlah anggota tim
             </label>
-            <span className="rounded-lg border border-border bg-secondary px-3 py-1 font-mono text-sm font-bold text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]">
+            <span
+              key={orang}
+              className="animate-in zoom-in-50 fade-in inline-flex rounded-lg border border-border bg-secondary px-3 py-1 font-mono text-sm font-bold text-[var(--gn-amber-700)] duration-150 dark:text-[var(--gn-amber-400)]"
+            >
               {orang} orang
             </span>
           </div>
@@ -117,7 +120,7 @@ export function KalkulatorUmea() {
             step={1}
             value={orang}
             onChange={(e) => setOrang(Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--gn-amber-500)]"
+            className="mi-ring mt-3 w-full cursor-grab accent-[var(--gn-amber-500)] active:cursor-grabbing"
             aria-describedby="umea-orang-hint"
           />
           <p id="umea-orang-hint" className="mt-1.5 text-xs text-muted-foreground">
@@ -130,7 +133,10 @@ export function KalkulatorUmea() {
             <label htmlFor="umea-omzet" className="text-sm font-semibold">
               Pendapatan bulanan
             </label>
-            <span className="rounded-lg border border-border bg-secondary px-3 py-1 font-mono text-sm font-bold text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]">
+            <span
+              key={pendapatan}
+              className="animate-in zoom-in-50 fade-in inline-flex rounded-lg border border-border bg-secondary px-3 py-1 font-mono text-sm font-bold text-[var(--gn-amber-700)] duration-150 dark:text-[var(--gn-amber-400)]"
+            >
               {formatRupiah(pendapatan)}
             </span>
           </div>
@@ -142,7 +148,7 @@ export function KalkulatorUmea() {
             step={5_000_000}
             value={pendapatan}
             onChange={(e) => setPendapatan(Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--gn-amber-500)]"
+            className="mi-ring mt-3 w-full cursor-grab accent-[var(--gn-amber-500)] active:cursor-grabbing"
             aria-describedby="umea-omzet-hint"
           />
           <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
@@ -232,10 +238,10 @@ export function KalkulatorUmea() {
                 <li
                   key={t.tier}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl border p-3 transition-colors",
+                    "mi-lift flex items-center gap-3 rounded-xl border p-3",
                     aktif
                       ? "border-[var(--gn-amber-500)]/60 bg-[color-mix(in_srgb,var(--gn-amber-500)_10%,transparent)]"
-                      : "border-border bg-secondary/30"
+                      : "border-border bg-secondary/30 hover:border-[var(--gn-amber-500)]/40"
                   )}
                 >
                   <span

@@ -32,7 +32,7 @@ function Segmen({ seg }: { seg: InlineSeg }) {
         <a
           href={seg.href}
           {...(eksternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="text-[var(--gn-amber-400)] underline decoration-[var(--gn-amber-500)]/40 underline-offset-4 transition-colors hover:decoration-[var(--gn-amber-400)]"
+          className="text-[var(--gn-amber-400)] underline decoration-[var(--gn-amber-500)]/40 underline-offset-4 transition-colors duration-150 hover:decoration-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
         >
           {seg.s}
         </a>

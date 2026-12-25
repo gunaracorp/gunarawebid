@@ -139,7 +139,7 @@ export default function FaqPage() {
                 Kirimkan lewat halaman kontak, atau langsung ke email resmi kami:{" "}
                 <a
                   href={`mailto:${OPERATOR.email}`}
-                  className="font-semibold underline underline-offset-4"
+                  className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                 >
                   {OPERATOR.email}
                 </a>
@@ -147,7 +147,7 @@ export default function FaqPage() {
               </p>
               <Link
                 href="/kontak"
-                className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
+                className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:shadow-2xl active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
               >
                 Hubungi Kami
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -170,7 +170,7 @@ export default function FaqPage() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-foreground"
+                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.04] hover:border-[var(--gn-amber-500)]/60 hover:text-foreground active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                 >
                   <HelpCircle className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px" aria-hidden />
                   {l.label}

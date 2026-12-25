@@ -3,5 +3,5 @@
  * footer internal, health endpoint, dan pelabelan rilis pada log error.
  * Satu tempat mengubah, semua tempat mengikuti.
  */
-export const VERSI = "v1.7.0.44";
-export const HARI_ROADMAP = 44;
+export const VERSI = "v1.7.0.45";
+export const HARI_ROADMAP = 45;

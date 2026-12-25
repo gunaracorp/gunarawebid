@@ -35,7 +35,7 @@ export function BackToTop() {
       }
       aria-label="Kembali ke bagian atas halaman"
       title="Kembali ke atas"
-      className={`fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254872] bg-[#060d1f]/90 text-[#e6eef8] shadow-xl shadow-black/30 backdrop-blur transition-all duration-300 hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)] ${
+      className={`mi-ring fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254872] bg-[#060d1f]/90 text-[#e6eef8] shadow-xl shadow-black/30 backdrop-blur transition-[transform,border-color,color,opacity] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.92] ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

@@ -168,10 +168,11 @@ export function Asesmen() {
                               aria-checked={dipilih}
                               onClick={() => jawab(kunci, nilai)}
                               className={cn(
-                                "min-h-10 rounded-full border px-4 text-xs font-semibold transition-colors",
+                                // Day 45 mikro-interaksi: skala jawab memantul (spring)
+                                "mi-ring min-h-10 rounded-full border px-4 text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.06] active:scale-[0.92]",
                                 dipilih
                                   ? "border-[var(--gn-amber-500)] bg-[var(--gn-amber-500)] text-[#0A1628]"
-                                  : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground"
+                                  : "border-border bg-secondary/40 text-muted-foreground hover:border-[var(--gn-amber-500)]/50 hover:text-foreground"
                               )}
                             >
                               {label}
@@ -196,7 +197,7 @@ export function Asesmen() {
               <button
                 type="button"
                 onClick={ulang}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-sm font-semibold transition-colors hover:bg-accent"
+                className="mi-ring inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-sm font-semibold transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-accent active:scale-[0.95]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden />
                 Ulang dari awal
@@ -205,7 +206,7 @@ export function Asesmen() {
                 type="button"
                 onClick={submit}
                 disabled={!semuaTerjawab}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 text-sm font-bold text-[#0A1628] transition-colors hover:bg-[var(--gn-amber-400)] disabled:opacity-50"
+                className="mi-ring inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-6 text-sm font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.95] disabled:pointer-events-none disabled:opacity-50"
               >
                 <ClipboardList className="h-4 w-4" aria-hidden />
                 Lihat Hasil
@@ -253,7 +254,7 @@ export function Asesmen() {
                     </div>
                     <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-secondary">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[var(--gn-amber-600)] to-[var(--gn-amber-400)]"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--gn-amber-600)] to-[var(--gn-amber-400)] transition-[width] duration-300 ease-[var(--ease-out-soft)]"
                         style={{ width: `${Math.max(persenD, 2)}%` }}
                       />
                     </div>
@@ -300,7 +301,7 @@ export function Asesmen() {
           <button
             type="button"
             onClick={ulang}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-sm font-semibold transition-colors hover:bg-accent"
+            className="mi-ring inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-sm font-semibold transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-accent active:scale-[0.95]"
           >
             <RotateCcw className="h-4 w-4" aria-hidden />
             Jawab ulang

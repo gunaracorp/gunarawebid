@@ -52,7 +52,7 @@ export default async function BlogIndexPage({
               </div>
               <a
                 href="/feed.xml"
-                className="inline-flex items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#1b3455] px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
               >
                 <Rss className="h-4 w-4" aria-hidden />
                 RSS FEED
@@ -77,7 +77,7 @@ export default async function BlogIndexPage({
               <Link
                 href="/blog"
                 className={cn(
-                  "rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] transition-colors",
+                  "rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]",
                   !category
                     ? "border-[var(--gn-amber-500)]/60 bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-400)]"
                     : "border-[#254872] text-[#5c87b8] hover:text-[#a9bcd6]"
@@ -90,7 +90,7 @@ export default async function BlogIndexPage({
                   key={c.slug}
                   href={`/blog?category=${c.slug}`}
                   className={cn(
-                    "rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] transition-colors",
+                    "rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.14em] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]",
                     category === c.slug
                       ? "border-[var(--gn-amber-500)]/60 bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-400)]"
                       : "border-[#254872] text-[#5c87b8] hover:text-[#a9bcd6]"
@@ -123,7 +123,7 @@ export default async function BlogIndexPage({
                 <li key={p.id}>
                   <Link
                     href={`/blog/${p.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#1b3455] bg-[#0a1628] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--gn-amber-500)]/60"
+                    className="group mi-lift flex h-full flex-col overflow-hidden rounded-3xl border border-[#1b3455] bg-[#0a1628] hover:border-[var(--gn-amber-500)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     <div className="relative h-44 overflow-hidden bg-gradient-to-br from-[#0d1f3d] via-[#0a1628] to-[#060d1f]">
                       {p.coverMediaId ? (
@@ -132,7 +132,7 @@ export default async function BlogIndexPage({
                           alt={p.title}
                           width={640}
                           height={360}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           unoptimized
                         />
                       ) : (

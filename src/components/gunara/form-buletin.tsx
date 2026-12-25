@@ -43,7 +43,7 @@ export function FormBuletin({ lengkap = false, sumber = "buletin" }: { lengkap?:
   }
 
   const inputKelas =
-    "min-h-11 w-full rounded-xl border border-input bg-background px-4 text-sm shadow-sm transition-colors placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)]";
+    "min-h-11 w-full rounded-xl border border-input bg-background px-4 text-sm shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/60 focus-visible:border-[var(--gn-amber-500)] focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)] hover:border-[var(--gn-amber-500)]/60";
 
   return (
     <form onSubmit={onSubmit} className="w-full" noValidate>
@@ -104,8 +104,8 @@ export function FormBuletin({ lengkap = false, sumber = "buletin" }: { lengkap?:
           disabled={status === "mengirim"}
           className={
             lengkap
-              ? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-6 text-sm font-bold text-[#0A1628] transition-colors hover:bg-[var(--gn-amber-400)] disabled:opacity-60"
-              : "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-5 text-sm font-bold text-[#0A1628] transition-colors hover:bg-[var(--gn-amber-400)] disabled:opacity-60"
+              ? "mi-ring inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-6 text-sm font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-60"
+              : "mi-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-5 text-sm font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-60"
           }
         >
           {status === "mengirim" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Mail className="h-4 w-4" aria-hidden />}

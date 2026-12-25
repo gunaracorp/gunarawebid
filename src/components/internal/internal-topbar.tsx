@@ -53,14 +53,14 @@ export function InternalTopbar() {
               onClick={() => window.dispatchEvent(new Event("gn:palette"))}
               title="Palet perintah (Ctrl/Cmd+K)"
               aria-label="Buka palet perintah"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#1b3455] px-3.5 text-sm font-medium text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#1b3455] px-3.5 text-sm font-medium text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <Command className="h-4 w-4" aria-hidden />
               <kbd className="hidden font-mono text-[10px] tracking-[0.14em] text-[#5c87b8] md:inline">⌘K</kbd>
             </button>
             <a
               href="/"
-              className="hidden h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 text-sm font-medium text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] sm:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 text-sm font-medium text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.96] sm:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <Home className="h-4 w-4" aria-hidden />
               Situs Publik
@@ -68,7 +68,7 @@ export function InternalTopbar() {
             <button
               type="button"
               onClick={keluar}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 text-sm font-semibold text-[#a9bcd6] transition-colors hover:border-red-500/60 hover:text-red-300"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#1b3455] px-4 text-sm font-semibold text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-red-500/60 hover:text-red-300 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <LogOut className="h-4 w-4" aria-hidden />
               <span className="hidden sm:inline">Keluar</span>
@@ -83,7 +83,7 @@ export function InternalTopbar() {
               href={t.href}
               aria-current={isActive(t.href) ? "page" : undefined}
               className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-[color,background-color,transform] duration-150 ease-[var(--ease-spring)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]",
                 isActive(t.href)
                   ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_16%,transparent)] text-[var(--gn-amber-400)]"
                   : "text-[#5c87b8] hover:bg-[#0a1628] hover:text-[#a9bcd6]"

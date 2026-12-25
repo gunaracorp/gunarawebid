@@ -89,7 +89,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => simpanKonsen("analitik")}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-4 text-sm font-bold text-[#0A1628] transition-colors hover:bg-[var(--gn-amber-400)]"
+            className="mi-ring inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gn-amber-500)] px-4 text-sm font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96]"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden />
             Analitik anonim
@@ -97,7 +97,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => simpanKonsen("esensial")}
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-border bg-secondary px-4 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+            className="mi-ring inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-border bg-secondary px-4 text-sm font-semibold text-foreground transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-accent active:scale-[0.96]"
           >
             Esensial saja
           </button>
@@ -129,14 +129,14 @@ export function PengaturanPrivasi() {
         <button
           type="button"
           onClick={() => simpanKonsen("analitik")}
-          className="inline-flex min-h-10 rounded-xl bg-[var(--gn-amber-500)] px-4 text-xs font-bold text-[#0A1628] transition-colors hover:bg-[var(--gn-amber-400)]"
+          className="mi-ring inline-flex min-h-10 rounded-xl bg-[var(--gn-amber-500)] px-4 text-xs font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96]"
         >
           Izinkan analitik anonim
         </button>
         <button
           type="button"
           onClick={() => simpanKonsen("esensial")}
-          className="inline-flex min-h-10 rounded-xl border border-border bg-secondary px-4 text-xs font-semibold transition-colors hover:bg-accent"
+          className="mi-ring inline-flex min-h-10 rounded-xl border border-border bg-secondary px-4 text-xs font-semibold transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-accent active:scale-[0.96]"
         >
           Esensial saja
         </button>

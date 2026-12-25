@@ -51,15 +51,22 @@ function ThemeToggle() {
       size="icon"
       aria-label="Ganti mode terang / gelap"
       title="Ganti mode terang / gelap"
-      className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
+      className="group mi-ring h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
       onClick={() => {
         const tujuan = resolvedTheme === "dark" ? "light" : "dark";
         setTheme(tujuan);
         lacak("tema_ganti", tujuan); // analitik: tema ditukar
       }}
     >
-      <Sun className="hidden h-5 w-5 dark:block" aria-hidden />
-      <Moon className="h-5 w-5 dark:hidden" aria-hidden />
+      {/* Mikro-interaksi Day 45: ikon matahari/bulan berputar pelan saat hover */}
+      <Sun
+        className="hidden h-5 w-5 transition-transform duration-300 ease-[var(--ease-spring)] group-hover:rotate-90 dark:block"
+        aria-hidden
+      />
+      <Moon
+        className="h-5 w-5 transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-rotate-12 dark:hidden"
+        aria-hidden
+      />
     </Button>
   );
 }
@@ -90,10 +97,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-lg"
+          className="group mi-ring flex items-center gap-3 rounded-lg"
           aria-label="Gugun Gunara — kembali ke beranda"
         >
-          <GunaraMonogram />
+          <GunaraMonogram className="transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-105 group-active:scale-95" />
           <span className="leading-none">
             <span className="block font-display text-base font-bold tracking-[0.18em]">
               GUNARA
@@ -111,7 +118,8 @@ export function SiteHeader() {
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                // Day 45: garis amber tumbuh saat hover/fokus (mi-underline)
+                "mi-underline mi-ring rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 active:scale-[0.97]",
                 isActive(link.href)
                   ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]"
                   : "text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -129,7 +137,7 @@ export function SiteHeader() {
             size="icon"
             aria-label="Buka palet perintah (Ctrl/Cmd+K)"
             title="Palet perintah — Ctrl/Cmd+K"
-            className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
+            className="mi-ring h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
             onClick={() => window.dispatchEvent(new Event("gn:palette"))}
           >
             <Search className="h-5 w-5" aria-hidden />
@@ -137,7 +145,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/kontak"
-            className="hidden h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-amber-500/10 transition-transform hover:scale-[1.03] sm:inline-flex"
+            className="mi-ring hidden h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-amber-500/10 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-500/20 active:scale-[0.96] sm:inline-flex"
           >
             <Compass className="h-4 w-4" aria-hidden />
             Konsultasi
@@ -163,7 +171,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "rounded-lg px-3 py-3 text-base font-medium transition-colors",
+                      "mi-ring rounded-lg px-3 py-3 text-base font-medium transition-colors duration-150 active:scale-[0.98]",
                       isActive(link.href)
                         ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]"
                         : "text-muted-foreground hover:bg-secondary hover:text-foreground"

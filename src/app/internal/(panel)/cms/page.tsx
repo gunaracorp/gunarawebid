@@ -43,14 +43,14 @@ export default async function CmsDashboardPage() {
           <div className="flex gap-2.5">
             <Link
               href="/internal/cms/media"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#254872] px-4 text-sm font-medium text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#254872] px-4 text-sm font-medium text-[#a9bcd6] transition-[transform,color,border-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <Images className="h-4 w-4" aria-hidden />
               Pustaka Media
             </Link>
             <Link
               href="/internal/cms/tulis"
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-transform hover:scale-[1.03]"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Tulis
@@ -83,7 +83,7 @@ export default async function CmsDashboardPage() {
             <p className="mt-4 text-sm text-[#a9bcd6]">Belum ada artikel. Kanvas pertama menanti kalam Anda.</p>
             <Link
               href="/internal/cms/tulis"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 py-2.5 font-display text-sm font-bold text-[#060d1f]"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 py-2.5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
             >
               <Plus className="h-4 w-4" /> Tulis artikel pertama
             </Link>
@@ -110,7 +110,7 @@ export default async function CmsDashboardPage() {
                   return (
                     <tr key={p.id} className="odd:bg-[#060d1f] even:bg-[#081223] transition-colors hover:bg-[#0a1628]">
                       <td className="max-w-md px-5 py-4">
-                        <Link href={`/internal/cms/${p.id}`} className="group block">
+                        <Link href={`/internal/cms/${p.id}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]">
                           <span className="block truncate font-semibold text-[#e6eef8] group-hover:text-[var(--gn-amber-400)]">
                             {p.title}
                           </span>
