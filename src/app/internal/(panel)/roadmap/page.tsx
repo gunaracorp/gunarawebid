@@ -68,7 +68,7 @@ export default function InternalRoadmapPage() {
             />
           </div>
           <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-[#5c87b8]">
-            POSISI: FASE 1 · HARI 5 SELESAI ✅ · BERIKUTNYA HARI 6 — SECURITY HEADERS & CSP
+            POSISI: FASE 1 · HARI 5 SELESAI ✅ · BERIKUTNYA HARI 7 — ANGGARAN PERFORMA
           </p>
         </div>
       </section>

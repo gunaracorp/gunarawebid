@@ -5,12 +5,28 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.3.0.5` (Day 5 selesai)
+- **Versi saat ini:** `v1.3.0.6` (Day 6 selesai)
 - **Fase aktif:** Fase 1 — Fondasi & Tata Kelola (Day 1–9)
-- **Progres:** 5/99 hari
+- **Progres:** 6/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #006 · Day 06 · Jum 25 Des 2026 · `v1.3.0.5 → v1.3.0.6`
+
+**Judul:** Security Headers & CSP — Pagar Pertahanan Lapis Pertama (BUILD: hardening)
+
+**Hasil:**
+- **Middleware diperluas jadi dua gerbang sekaligus**: pagar keamanan global (semua rute) + penjaga area internal (logika lama dipertahankan 100%)
+- **Header keamanan di seluruh respons**: HSTS 2 tahun includeSubDomains+preload, CSP, X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy (camera/mic/geolocation/payment/usb/gyroscope/accelerometer/magnetometer/interest-cohort semua ditutup), COOP same-origin, X-DNS-Prefetch-Control
+- **CSP dirancang pragmatis**: script-src 'self' 'unsafe-inline' (tanpa skrip pihak ketiga sama sekali; eval hanya di dev), style/img/font/media dibatasi self+data+blob, frame-src whitelist YouTube-nocookie/Vimeo untuk blok sematan CMS, object-src none, base-uri self, form-action self, frame-ancestors none, upgrade-insecure-requests
+- **Keputusan arsitektural terdokumentasi**: nonce per-request memaksa semua halaman dynamic render (prerender statis mati) — dipilih CSP tanpa nonce yang tetap memblokir seluruh skrip eksternal; trade-off dicatat di komentar middleware
+- **RFC 9116 security.txt**: /.well-known/security.txt (Contact mailto+form, Expires, Preferred-Languages id/en, Canonical) — kanal resmi pelaporan kerentanan
+- **.well-known/change-password**: redirect 302 ke gerbang internal — konvensi password manager
+- **Matcher baru**: semua rute kecuali _next/static, _next/image, favicon.ico, robots.txt — aset statis tidak lewat middleware
+- **Verifikasi:** lint hijau; build produksi + smoke test header dilakukan di akhir sesi (curl)
+
+**Pakar:** `D31` Web Security & Defense Engineering (150 th) · `E46` Design QA & Governance Lead (150 th)
 
 ### #005 · Day 05 · Jum 25 Des 2026 · `v1.2.0.4 → v1.3.0.5`
 
