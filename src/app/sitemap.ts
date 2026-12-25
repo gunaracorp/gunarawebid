@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/ekosistem", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tentang", priority: 0.8, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/buletin", priority: 0.8, changeFrequency: "monthly" },
     { path: "/kontak", priority: 0.8, changeFrequency: "yearly" },
     { path: "/privacy", priority: 0.5, changeFrequency: "yearly" },
     { path: "/terms", priority: 0.5, changeFrequency: "yearly" },

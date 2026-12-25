@@ -209,3 +209,22 @@ model LogError {
 
   @@index([day])
 }
+
+/// Langganan buletin/newsletter — mesin leads ramah (Day 25).
+/// Konfirmasi via email menyusul saat SMTP aktif; token unsubscribe
+/// disertakan di setiap kirim sehingga opt-out selalu satu klik.
+model LanggananBuletin {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  nama       String?
+  /// footer | buletin | internal
+  sumber     String    @default("buletin")
+  /// aktif | berhenti
+  status     String    @default("aktif")
+  /// Token unsubscribe acak — tautan opt-out satu klik.
+  token      String    @unique
+  createdAt  DateTime  @default(now())
+  berhentiAt DateTime?
+
+  @@index([status])
+}

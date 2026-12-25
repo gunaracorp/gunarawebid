@@ -4,6 +4,7 @@ import { NAV_LINKS, EKOSISTEM_LINKS } from "@/components/gunara/nav-links";
 import { ScrollProgress } from "@/components/gunara/scroll-progress";
 import { BackToTop } from "@/components/gunara/back-to-top";
 import { VERSI } from "@/lib/versi";
+import { FormBuletin } from "@/components/gunara/form-buletin";
 
 /** Tautan dokumen legal & bantuan — standar situs internasional. */
 const LEGAL_LINKS = [
@@ -49,6 +50,12 @@ export function SiteFooter() {
               Pusat kendali ekosistem digital Gugun Gunara. Arsitek di balik Gunara OS, UMEA™ —
               Hukum Minimum Usaha™, G-DOS, dan UWA-7. Sekretaris Jenderal MUHDIN Indonesia.
             </p>
+            <div className="mt-5 max-w-sm">
+              <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                Buletin Doktrin
+              </p>
+              <FormBuletin sumber="footer" />
+            </div>
           </div>
 
           <nav aria-label="Navigasi footer">

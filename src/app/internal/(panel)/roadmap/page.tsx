@@ -18,7 +18,7 @@ const FASE = [
   { fase: "F10", hari: "93–99", periode: "21 Feb – 27 Feb 2027", fokus: "Peluncuran Peradaban v2.0.0.0", lapis: "L07 — Waktu", target: "v2.0.0.99" },
 ];
 
-const HARI_SELESAI = 16; // Day 16 ✅ (PWA baseline) — sinkron WORKLOG.md
+const HARI_SELESAI = 25; // Day 25 ✅ (mesin newsletter, forward-port) — sinkron WORKLOG.md
 const HARI_TOTAL = 99;
 
 export default function InternalRoadmapPage() {
@@ -68,7 +68,7 @@ export default function InternalRoadmapPage() {
             />
           </div>
           <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-[#5c87b8]">
-            POSISI: FASE 2 · HARI 16 SELESAI ✅ · BERIKUTNYA HARI 17 — STRATEGI DOMAIN EKOSISTEM
+            POSISI: HARI 25 SELESAI ✅ (NEWSLETTER FORWARD-PORT) · BERIKUTNYA HARI 41 — COMMAND PALETTE PUBLIK
           </p>
         </div>
       </section>

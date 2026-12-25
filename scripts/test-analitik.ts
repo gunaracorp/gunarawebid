@@ -60,8 +60,9 @@ uji("hash lintas hari berbeda (privasi)", h1 !== h2);
 uji("hash hari sama deterministik", h1 === h3);
 
 // katalog event
-uji("katalog tepat 12 event", NAMA_EVENT_VALID.size === 12);
+uji("katalog tepat 13 event", NAMA_EVENT_VALID.size === 13);
 uji("event scroll_100 ada", NAMA_EVENT_VALID.has("scroll_100"));
+uji("event buletin_langganan ada", NAMA_EVENT_VALID.has("buletin_langganan"));
 uji("event tak dikenal ditolak", !NAMA_EVENT_VALID.has("hack_admin"));
 
 console.log(`\nHasil: ${lulus} lulus, ${gagal} gagal`);

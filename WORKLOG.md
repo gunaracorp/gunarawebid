@@ -5,12 +5,27 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.4.0.16` (Day 16 selesai)
+- **Versi saat ini:** `v1.5.0.25` (Day 25 selesai — forward-port dari Fase 3)
 - **Fase aktif:** Fase 2 — Otoritas Domain & Produksi (Day 10–18)
-- **Progres:** 16/99 hari
+- **Progres:** 25/99 hari (17-24 menyusul secara berurutan; Day 25 dieksekusi lebih awal karena mesin konversi adalah urusan bisnis yang paling mengunci nilai)
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #025 · Day 25 · Jum 25 Des 2026 · `v1.4.0.16 → v1.5.0.25`
+
+**Judul:** Mesin Newsletter — Buletin Doktrin, Leads Ramah dari Footer sampai Dasbor (MINOR: engine baru)
+
+**Hasil:**
+- **Skema `LanggananBuletin`** di Prisma/SQLite: email unik, status aktif/berhenti, token unsubscribe acak 32-hex, sumber (footer/buletin), tanggal berhenti
+- **API `/api/buletin/langganan`**: validasi zod email ketat, honeypot anti-bot, rate limit 6/menit/IP, reaktivasi otomatis untuk email yang pernah berhenti, jawaban jujur untuk email sudah terdaftar; event konversi ke-13 `buletin_langganan` masuk analitik
+- **API `/api/buletin/keluar?token=`**: opt-out satu klik dari tautan surat → status berhenti → redirect konfirmasi visual
+- **Form buletin dua mode** (`form-buletin.tsx`): ringkas di footer kolom brand + lengkap di landing; honeypot tersembunyi, aria-live untuk status, disabled saat mengirim
+- **Landing `/buletin`**: proposisi nilai (bukan newsletter promosi), tiga kartu janji (ritme/privasi/isi padat), konfirmasi unsubscribe & token salah, catatan arsip publik, tautan silang ke Jurnal — masuk sitemap
+- **Dasbor `/internal/buletin`**: kartu (aktif, baru minggu ini, berhenti, rasio sehat), tabel 50 langganan terbaru, ekspor CSV `/api/internal/buletin/export` siap diimpor ke alamat kirim + navigasi topbar baru
+- **Katalog event kini 13** — unit test diperbarui: 22/22 hijau
+
+**Pakar:** `E26` Email & Lifecycle Marketing (150 th) · `E3` Systems Architecture (150 th) · `B16` Privacy & Data Protection (150 th)
 
 ### #016 · Day 16 · Jum 25 Des 2026 · `v1.3.0.15 → v1.4.0.16`
 
