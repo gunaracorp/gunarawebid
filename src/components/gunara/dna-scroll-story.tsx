@@ -289,7 +289,10 @@ function ScrollStory({
 
   return (
     <div ref={trackRef} style={{ height: `${TINGGI_TREK_VH}vh` }} className="relative">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      {/* Day 48 — Mobile Experience Pass: h-dvh (100dvh) menggantikan 100vh
+          pada browser modern agar panggung tidak "melompat" saat toolbar
+          iOS muncul/hilang; supports-guard memberi fallback 100vh lama. */}
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden supports-[height:100dvh]:h-dvh">
         {/* Kepala panggung */}
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="kicker kicker-on-dark">Formula DNA · Scroll Storytelling</p>

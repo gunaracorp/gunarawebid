@@ -27,21 +27,21 @@ export default function NotFound() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-7 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
+              className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-7 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03] active:scale-[0.96]"
             >
               <Home className="h-4 w-4" aria-hidden />
               Beranda
             </Link>
             <Link
               href="/ekosistem"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 py-3.5 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24]"
+              className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 py-3.5 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24] active:border-[var(--gn-amber-500)] active:text-[#fbbf24]"
             >
               <Map className="h-4 w-4" aria-hidden />
               Peta Ekosistem
             </Link>
             <Link
               href="/kontak"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 py-3.5 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24]"
+              className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full border border-[#254872] bg-[#0a1628]/60 px-7 py-3.5 text-sm font-semibold text-[#e6eef8] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[#fbbf24] active:border-[var(--gn-amber-500)] active:text-[#fbbf24]"
             >
               <Compass className="h-4 w-4" aria-hidden />
               Kontak

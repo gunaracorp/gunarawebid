@@ -389,7 +389,7 @@ export function PostEditor(props: {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/internal/cms"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[#254872] px-3.5 text-sm text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#254872] px-3.5 text-sm text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.98] active:text-[var(--gn-amber-400)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">CMS</span>
@@ -439,7 +439,7 @@ export function PostEditor(props: {
                     href={`/blog/${slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-2 rounded-full border border-emerald-500/40 px-3.5 text-sm text-emerald-300 hover:bg-emerald-500/10"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-emerald-500/40 px-3.5 text-sm text-emerald-300 hover:bg-emerald-500/10 active:bg-emerald-500/10"
                   >
                     <ExternalLink className="h-4 w-4" /> Lihat
                   </a>
@@ -588,7 +588,7 @@ export function PostEditor(props: {
                 <button
                   type="button"
                   onClick={() => setMenuBlok((v) => !v)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#254872] bg-[#0a1628] px-6 py-4 text-sm font-semibold text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-[var(--gn-amber-400)]"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#254872] bg-[#0a1628] px-6 py-4 text-sm font-semibold text-[#a9bcd6] transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-[var(--gn-amber-400)] active:border-[var(--gn-amber-500)]/60 active:text-[var(--gn-amber-400)]"
                 >
                   <Plus className="h-4 w-4" /> Tambah blok
                   <ChevronDown className={cn("h-4 w-4 transition-transform", menuBlok && "rotate-180")} />
@@ -635,7 +635,7 @@ export function PostEditor(props: {
                     "inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors",
                     tab === t.k
                       ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_16%,transparent)] text-[var(--gn-amber-400)]"
-                      : "text-[#5c87b8] hover:text-[#a9bcd6]"
+                      : "text-[#5c87b8] hover:text-[#a9bcd6] active:text-[#a9bcd6]"
                   )}
                 >
                   <t.icon className="h-3.5 w-3.5" />
@@ -691,7 +691,7 @@ export function PostEditor(props: {
                     <button
                       type="button"
                       onClick={() => setPilihSampul(true)}
-                      className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#254872] bg-[#060d1f] text-[#5c87b8] hover:border-[var(--gn-amber-500)]/60"
+                      className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#254872] bg-[#060d1f] text-[#5c87b8] hover:border-[var(--gn-amber-500)]/60 active:border-[var(--gn-amber-500)]/60"
                     >
                       {coverMediaId ? (
                        

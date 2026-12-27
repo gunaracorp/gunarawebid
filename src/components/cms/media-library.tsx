@@ -90,7 +90,7 @@ export function MediaLibraryScreen() {
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={mengunggah}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.95] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-5 font-display text-sm font-bold text-[#060d1f] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:bg-[var(--gn-amber-400)] active:scale-[0.95] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
           >
             {mengunggah ? <SpinnerGunara ukuran="sm" /> : <UploadCloud className="h-4 w-4" />}
             Unggah

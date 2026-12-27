@@ -491,6 +491,106 @@
   }
 }
 
+/* ── MOBILE EXPERIENCE PASS — Day 48 (Fase 5) ────────────────────────────
+   Doktrin: "Jempol adalah pusat gravitasi" (D33 · D28). Seluruh situs
+   diuji ulang dengan satu tangan, dari iPhone SE (320px) sampai foldable.
+   Lima kontrak yang dijaga blok ini (diaudit scripts/audit_mobile_pass.py):
+
+   1. TANPA SCROLL HORIZONTAL — overflow-x: clip di html & body: satu
+      elemen gelap pun tidak boleh menggeser viewport sedetik saja.
+   2. SENTUHAN BERMEREK — di pointer coarse, highlight abu-abu bawaan
+      iOS/Android dibungkam (tap-highlight transparent) dan gerak sudah
+      tidak menunggu double-tap (touch-action: manipulation) — umpan balik
+      yang terlihat adalah :active bermerek (mi-press dsb.), bukan bercak.
+   3. TOUCH TARGET ≥ 44 PX — .gn-tap memaksa ketinggian sentuh minimum di
+      layar kasar (WCAG 2.5.5 / Apple HIG); .gn-touch memperluas area hit
+      tombol ikon kecil lewat pseudo-element tanpa mengubah visual.
+   4. HOVER BUKAN SATU-SATUNYA JALAN — di (hover: none), gerak hover
+      (scale/lift) dibungkam; warna & :active tetap hidup. Konteks
+      hover-only adalah jalan buntu di layar sentuh — dilarang.
+   5. ZONA JEMPOL — keyframes gn-dock-masuk untuk Dock Jempol (aksi utama
+      di seperempat bawah layar); transform+opacity saja (kontrak GPU),
+      dimatikan penuh di prefers-reduced-motion.
+   Safe area ( iPhone notch / home indicator ) diambil dari
+   env(safe-area-inset-bottom) — viewport-fit=cover wajib di layout.tsx. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Dock Jempol: naik dari bawah sekali saat pertama tampil.
+   Hanya transform + opacity — kontrak GPU-only Fase 4. */
+@keyframes gn-dock-masuk {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.gn-dock {
+  animation: gn-dock-masuk 600ms var(--ease-out-soft) both;
+  animation-delay: 350ms;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.gn-safe-bottom {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+@media (pointer: coarse) {
+  /* Bercak abu-abu bawaan diganti umpan balik :active bermerek. */
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* Kontrak 44px: tinggi sentuh minimum untuk tautan/kontrol teks yang
+     secara alami ramping (footer, chip legal). Inline-flex agar padding
+     vertikal tidak mematahkan alur teks berjajar. */
+  .gn-tap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* Perluasan hit-area tanpa mengubah visual: pseudo-element transparan
+     memancar 4px ke segala arah dari tombol ikon (position wajib ada). */
+  .gn-touch {
+    position: relative;
+  }
+  .gn-touch::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+  }
+}
+
+/* Hover bukan satu-satunya jalan: di perangkat tanpa hover sungguhan,
+   gerak hover (scale/lift) yang bisa "nyangkut" setelah tap dibungkam.
+   Warna hover dan :active tetap hidup — umpan balik sentuhan utuh. */
+@media (hover: none) {
+  .mi-press:hover,
+  .mi-lift:hover,
+  .mi-pop:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gn-dock {
+    animation: none;
+  }
+}
+
 /* Scrollbar halus untuk panel yang bisa digulir */
 .nice-scroll {
   scrollbar-width: thin;

@@ -2,13 +2,13 @@
   "hari": 45,
   "versi": "v1.7.0.45",
   "ringkasan": {
-    "berkas_tsx": 169,
-    "elemen_interaktif": 105,
+    "berkas_tsx": 170,
+    "elemen_interaktif": 106,
     "hover": 302,
-    "active": 63,
-    "fokus": 252,
+    "active": 107,
+    "fokus": 261,
     "disabled": 59,
-    "berkas_mi": 18,
+    "berkas_mi": 24,
     "durasi_liar": 0,
     "fokus_gagal": 0
   },
@@ -939,10 +939,12 @@
       "berkas": "src/app/not-found.tsx",
       "elemen_interaktif": 0,
       "hover": 5,
-      "active": 0,
-      "fokus": 0,
+      "active": 5,
+      "fokus": 3,
       "disabled": 0,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
@@ -953,10 +955,12 @@
       "berkas": "src/app/offline/page.tsx",
       "elemen_interaktif": 0,
       "hover": 1,
-      "active": 0,
-      "fokus": 0,
+      "active": 2,
+      "fokus": 1,
       "disabled": 0,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
@@ -981,10 +985,12 @@
       "berkas": "src/app/page.tsx",
       "elemen_interaktif": 0,
       "hover": 8,
-      "active": 0,
-      "fokus": 0,
+      "active": 4,
+      "fokus": 2,
       "disabled": 0,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [
         "300"
       ],
@@ -1053,10 +1059,12 @@
       "berkas": "src/app/tentang/page.tsx",
       "elemen_interaktif": 0,
       "hover": 4,
-      "active": 0,
-      "fokus": 0,
+      "active": 1,
+      "fokus": 1,
       "disabled": 0,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [
         "300"
       ],
@@ -1097,10 +1105,12 @@
       "berkas": "src/components/cms/block-card.tsx",
       "elemen_interaktif": 10,
       "hover": 9,
-      "active": 1,
-      "fokus": 2,
+      "active": 9,
+      "fokus": 3,
       "disabled": 1,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
@@ -1159,7 +1169,7 @@
       "berkas": "src/components/cms/format-toolbar.tsx",
       "elemen_interaktif": 2,
       "hover": 2,
-      "active": 0,
+      "active": 3,
       "fokus": 2,
       "disabled": 0,
       "mi_utilities": [],
@@ -1205,7 +1215,7 @@
       "berkas": "src/components/cms/post-editor.tsx",
       "elemen_interaktif": 9,
       "hover": 17,
-      "active": 0,
+      "active": 7,
       "fokus": 2,
       "disabled": 0,
       "mi_utilities": [],
@@ -1235,7 +1245,7 @@
       "berkas": "src/components/gunara/alat/asesmen.tsx",
       "elemen_interaktif": 5,
       "hover": 11,
-      "active": 4,
+      "active": 6,
       "fokus": 4,
       "disabled": 2,
       "mi_utilities": [
@@ -1254,7 +1264,7 @@
       "berkas": "src/components/gunara/alat/umea-kalkulator.tsx",
       "elemen_interaktif": 2,
       "hover": 2,
-      "active": 2,
+      "active": 3,
       "fokus": 2,
       "disabled": 0,
       "mi_utilities": [
@@ -1354,7 +1364,7 @@
       "berkas": "src/components/gunara/consent-banner.tsx",
       "elemen_interaktif": 4,
       "hover": 10,
-      "active": 4,
+      "active": 6,
       "fokus": 4,
       "disabled": 0,
       "mi_utilities": [
@@ -1413,6 +1423,24 @@
       "disabled": 0,
       "mi_utilities": [
         "mi-pop"
+      ],
+      "durasi_terpakai": [
+        "150"
+      ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/components/gunara/dock-jempol.tsx",
+      "elemen_interaktif": 1,
+      "hover": 0,
+      "active": 4,
+      "fokus": 1,
+      "disabled": 0,
+      "mi_utilities": [
+        "mi-ring"
       ],
       "durasi_terpakai": [
         "150"
@@ -1731,7 +1759,7 @@
       "berkas": "src/components/gunara/site-footer.tsx",
       "elemen_interaktif": 1,
       "hover": 9,
-      "active": 0,
+      "active": 3,
       "fokus": 9,
       "disabled": 0,
       "mi_utilities": [],
@@ -1747,7 +1775,7 @@
       "berkas": "src/components/gunara/site-header.tsx",
       "elemen_interaktif": 1,
       "hover": 11,
-      "active": 4,
+      "active": 6,
       "fokus": 6,
       "disabled": 0,
       "mi_utilities": [

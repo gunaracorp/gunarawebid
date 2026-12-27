@@ -69,7 +69,7 @@ export default function Home() {
               <Reveal key={p.href} delay={i * 0.08}>
                 <Link
                   href={p.href}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/60 hover:shadow-xl hover:shadow-amber-500/5"
+                  className="group mi-ring flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gn-amber-500)]/60 hover:shadow-xl hover:shadow-amber-500/5 active:scale-[0.99] active:border-[var(--gn-amber-500)]/60"
                   aria-label={`Masuk halaman ${p.judul}`}
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-[var(--gn-amber-700)] transition-colors group-hover:bg-[var(--gn-amber-500)] group-hover:text-[var(--gn-navy-900)] dark:text-[var(--gn-amber-400)]">
@@ -110,7 +110,7 @@ export default function Home() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-foreground"
+                  className="mi-ring rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-foreground active:border-[var(--gn-amber-500)]/60 active:text-foreground"
                 >
                   {l.label}
                 </Link>

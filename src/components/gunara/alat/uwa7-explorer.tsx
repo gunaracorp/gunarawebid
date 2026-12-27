@@ -159,7 +159,7 @@ export function Uwa7Explorer() {
           <button
             type="button"
             onClick={reset}
-            className="mi-ring inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 text-xs font-semibold text-muted-foreground transition-[transform,color,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:text-foreground active:scale-[0.95]"
+            className="mi-ring inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 text-xs font-semibold text-muted-foreground transition-[transform,color,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:text-foreground active:scale-[0.95]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden />
             Mulai ulang

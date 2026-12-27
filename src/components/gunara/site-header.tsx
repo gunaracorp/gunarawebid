@@ -51,7 +51,7 @@ function ThemeToggle() {
       size="icon"
       aria-label="Ganti mode terang / gelap"
       title="Ganti mode terang / gelap"
-      className="group mi-ring h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
+      className="group mi-ring gn-touch h-11 w-11 rounded-full text-muted-foreground hover:text-foreground active:scale-[0.94]"
       onClick={() => {
         const tujuan = resolvedTheme === "dark" ? "light" : "dark";
         setTheme(tujuan);
@@ -81,6 +81,14 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Day 48 — Dock Jempol (mobile) membuka sheet menu lewat event bus
+  // `gn:menu`; header tetap satu-satunya pemilik state sheet.
+  useEffect(() => {
+    const bukaMenu = () => setOpen(true);
+    window.addEventListener("gn:menu", bukaMenu);
+    return () => window.removeEventListener("gn:menu", bukaMenu);
   }, []);
 
   /** Halaman panjang (beranda) dianggap aktif saat berada di root. */
@@ -137,7 +145,7 @@ export function SiteHeader() {
             size="icon"
             aria-label="Buka palet perintah (Ctrl/Cmd+K)"
             title="Palet perintah — Ctrl/Cmd+K"
-            className="mi-ring h-10 w-10 rounded-full text-muted-foreground hover:text-foreground"
+            className="mi-ring gn-touch h-11 w-11 rounded-full text-muted-foreground hover:text-foreground active:scale-[0.94]"
             onClick={() => window.dispatchEvent(new Event("gn:palette"))}
           >
             <Search className="h-5 w-5" aria-hidden />
@@ -145,7 +153,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/kontak"
-            className="mi-ring hidden h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-amber-500/10 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-500/20 active:scale-[0.96] sm:inline-flex"
+            className="mi-ring hidden h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-amber-500/10 transition-[transform,box-shadow] duration-150 ease-[var(--ease-spring)] hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-500/20 active:scale-[0.96] sm:inline-flex"
           >
             <Compass className="h-4 w-4" aria-hidden />
             Konsultasi
@@ -155,7 +163,7 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-10 w-10 rounded-full lg:hidden"
+                className="gn-touch h-11 w-11 rounded-full lg:hidden"
                 aria-label="Buka menu navigasi"
               >
                 <Menu className="h-5 w-5" aria-hidden />
@@ -171,7 +179,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "mi-ring rounded-lg px-3 py-3 text-base font-medium transition-colors duration-150 active:scale-[0.98]",
+                      "mi-ring gn-tap rounded-lg px-3 py-3 text-base font-medium transition-colors duration-150 active:scale-[0.98]",
                       isActive(link.href)
                         ? "bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-700)] dark:text-[var(--gn-amber-400)]"
                         : "text-muted-foreground hover:bg-secondary hover:text-foreground"

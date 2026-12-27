@@ -169,7 +169,7 @@ export function Asesmen() {
                               onClick={() => jawab(kunci, nilai)}
                               className={cn(
                                 // Day 45 mikro-interaksi: skala jawab memantul (spring)
-                                "mi-ring min-h-10 rounded-full border px-4 text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.06] active:scale-[0.92]",
+                                "mi-ring min-h-11 rounded-full border px-4 text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.06] active:scale-[0.92]",
                                 dipilih
                                   ? "border-[var(--gn-amber-500)] bg-[var(--gn-amber-500)] text-[#0A1628]"
                                   : "border-border bg-secondary/40 text-muted-foreground hover:border-[var(--gn-amber-500)]/50 hover:text-foreground"
@@ -283,14 +283,14 @@ export function Asesmen() {
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Jawaban Anda tetap di peramban — tidak dikirim ke server mana pun. Untuk dibaca lebih
               dalam, lanjut ke{" "}
-              <Link href="/alat/umea" className="font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline dark:text-[var(--gn-amber-400)]">
+              <Link href="/alat/umea" className="font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline active:underline dark:text-[var(--gn-amber-400)]">
                 Kalkulator UMEA
               </Link>{" "}
               atau{" "}
               <Link
                 href="/kontak"
                 onClick={() => lacak("cta_klik", "asesmen-konsultasi")}
-                className="inline-flex items-center gap-1 font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline dark:text-[var(--gn-amber-400)]"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline active:underline dark:text-[var(--gn-amber-400)]"
               >
                 kanal konsultasi <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </Link>

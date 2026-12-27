@@ -66,6 +66,7 @@
 - **DNA Formula Interaktif** — rumus `V → K → A → D → P → S → M → L → E` di hero dengan animasi reveal bertahap.
 - **Scroll Storytelling Hero** — panggung sinematik 420vh: sembilan huruf DNA berurutan dengan garis koneksi yang tergambar (`useScroll + useTransform`), animasi GPU-only (transform & opacity), dan fallback statis penuh tanpa JS/reduced-motion; audit statis `audit_scroll_story.py` menolak animasi properti layout (Day 46).
 - **Loading States Tersertifikasi** — skeleton bermerek menebak struktur halaman (29 loading.tsx di seluruh rute), spinner bermerek hanya untuk proses > 300ms, optimistic UI untuk aksi salin; audit statis `audit_loading.py` menolak rute tanpa loading, spinner liar & animate-pulse (Day 47).
+- **Mobile Experience Pass** — dock jempol: tiga aksi utama (menu, ⌘K, konsultasi) di seperempat bawah layar dengan safe-area iPhone; kontrak touch target ≥44px, tap-highlight bermerek di `(pointer: coarse)`, konteks hover selalu berpasangan `active:`; `overflow-x: clip` menjamin nol scroll horizontal dari iPhone SE sampai foldable; audit statis `audit_mobile_pass.py` memindai 93 berkas publik (Day 48).
 - **Command Palette ⌘K Ganda** — palet publik (seluruh situs + alat + artikel jurnal) dan palet internal (CMS + dasbor) — satu gaya terminal G-DOS, dua wilayah.
 - **Suite Alat Interaktif** — Kalkulator Tier UMEA, UWA-7 Explorer (checklist tersimpan), dan Self-Assessment Maturity Digital: gratis, jalan di peramban, tanpa kirim data.
 - **Analitik Privasi-First** — tanpa cookie: IP di-hash garam harian, 14 event konversi terukur, dasbor internal + ekspor CSV; banner persetujuan GDPR/UU PDP dua pilihan.
@@ -288,6 +289,7 @@ npm install && npm run dev
 | `bun run lint` | ESLint seluruh proyek |
 | `bun run contrast` | Ukur ulang kontras WCAG (Python) |
 | `bun run budget` | Ukur anggaran performa gzip (Python) |
+| `bun run mobile` | Audit mobile pass: touch target, hover-only, overflow (Python) |
 | `bun run test` | Unit test pustaka analitik (Bun) |
 | `bun run backup` | Arsip backup DB + konten (retensi 30 hari) |
 | `bun run restore` | Pulihkan dari arsip backup terverifikasi |
@@ -317,7 +319,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.7.0.47` · Day 47 (Skeleton & Loading States — skeleton bermerek, spinner >300ms, optimistic UI) dieksekusi forward · Progres 47/99 hari.
+**Status saat ini:** `v1.7.0.48` · Day 48 (Mobile Experience Pass — dock jempol, kontrak 44px, tanpa scroll horizontal) dieksekusi forward · Progres 48/99 hari.
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.
@@ -360,6 +362,7 @@ seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/
 - [x] Pass mikro-interaksi: motion token + spring + audit statis (Day 45)
 - [x] Scroll storytelling hero: koreografi DNA + garis tergambar + fallback statis (Day 46)
 - [x] Skeleton & loading states: 29 loading.tsx + spinner bermerek + optimistic copy (Day 47)
+- [x] Mobile experience pass: dock jempol + kontrak 44px + hover/active pasangan + nol overflow horizontal (Day 48)
 - [ ] Foto profil resmi menggantikan placeholder (terjadwal ulang di roadmap 99 hari)
 - [ ] Halaman Gunara OS di juraganwebsite.web.id → Day 73
 - [ ] Multi-bahasa (id / en) via `next-intl` → Day 29

@@ -60,7 +60,10 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Persetujuan privasi"
-      className="fixed bottom-4 left-4 right-4 z-[70] sm:left-auto sm:max-w-md"
+      /* Day 48: di layar sempit banner mengambang di atas Dock Jempol
+         (bottom-20) — aksi jempol tidak pernah tertutup dialog; dari sm
+         ke atas dock tidak ada, kembali ke bottom-4 baku. */
+      className="fixed bottom-20 left-4 right-4 z-[70] sm:bottom-4 sm:left-auto sm:max-w-md"
     >
       <div className="rounded-2xl border border-border bg-card p-5 shadow-2xl shadow-black/30">
         <div className="flex items-start gap-3">
@@ -73,11 +76,11 @@ export function ConsentBanner() {
               Situs ini <strong className="text-foreground">tanpa cookie pelacak</strong>. Pengukuran
               analitik bersifat anonim dan tanpa identitas lintas hari. Pilih level yang Anda
               izinkan — detail lengkap ada di{" "}
-              <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground active:text-foreground">
                 Kebijakan Privasi
               </Link>{" "}
               dan{" "}
-              <Link href="/cookies" className="underline underline-offset-2 hover:text-foreground">
+              <Link href="/cookies" className="underline underline-offset-2 hover:text-foreground active:text-foreground">
                 Kebijakan Cookie
               </Link>
               .
@@ -129,14 +132,14 @@ export function PengaturanPrivasi() {
         <button
           type="button"
           onClick={() => simpanKonsen("analitik")}
-          className="mi-ring inline-flex min-h-10 rounded-xl bg-[var(--gn-amber-500)] px-4 text-xs font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96]"
+          className="mi-ring inline-flex min-h-11 rounded-xl bg-[var(--gn-amber-500)] px-4 text-xs font-bold text-[#0A1628] transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-[var(--gn-amber-400)] active:scale-[0.96]"
         >
           Izinkan analitik anonim
         </button>
         <button
           type="button"
           onClick={() => simpanKonsen("esensial")}
-          className="mi-ring inline-flex min-h-10 rounded-xl border border-border bg-secondary px-4 text-xs font-semibold transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-accent active:scale-[0.96]"
+          className="mi-ring inline-flex min-h-11 rounded-xl border border-border bg-secondary px-4 text-xs font-semibold transition-[transform,background-color] duration-150 ease-[var(--ease-spring)] hover:scale-[1.02] hover:bg-accent active:scale-[0.96]"
         >
           Esensial saja
         </button>

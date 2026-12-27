@@ -80,6 +80,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Day 48 — viewport-fit=cover: kanvas diperpanjang hingga tepi fisik
+  // layar sehingga env(safe-area-inset-*) tersedia (Dock Jempol & banner
+  // tidak pernah tertimpa home indicator iPhone).
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#060d1f" },
     { media: "(prefers-color-scheme: light)", color: "#f8fafc" },

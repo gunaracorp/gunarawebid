@@ -5,12 +5,29 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.47` (Day 47 selesai — Skeleton & Loading States)
+- **Versi saat ini:** `v1.7.0.48` (Day 48 selesai — Mobile Experience Pass)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 47/99 hari
+- **Progres:** 48/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #048 · Day 48 · Sen 28 Des 2026 · `v1.7.0.47 → v1.7.0.48`
+
+**Judul:** Mobile Experience Pass — Jempol Pusat Gravitasi (BUILD: mobile pass)
+
+**Hasil:**
+- **Dock Jempol** (`dock-jempol.tsx`, komponen baru): nav fixed bawah `lg:hidden` dengan tiga aksi utama situs di seperempat bawah layar — Menu (event `gn:menu`), Cari (event `gn:palette`), Konsultasi (`/kontak`) — target 56px (`h-14`), safe-area iPhone bawaan kelas `.gn-dock` (`env(safe-area-inset-bottom)`), animasi masuk keyframes `gn-dock-masuk` (translateY+opacity saja, delay 350ms) yang mati penuh di `prefers-reduced-motion`; umpan balik tekan satu detak via `onPointerDown` → kelas tekan, lepas di `pointerup/pointercancel` global; markup SSR & klien identik (SEO tetap utuh); header menjadi satu-satunya pemilik state sheet — dock tinggal menembakkan event bus
+- **Kontrak CSS mobile** (`globals.css` § MOBILE EXPERIENCE PASS): `html, body { overflow-x: clip }` — jaminan keras tanpa scroll horizontal sedetik pun dari 320px sampai foldable; blok `(pointer: coarse)` membungkam bercak abu-abu OS (`-webkit-tap-highlight-color: transparent`) + `touch-action: manipulation` (tanpa jeda double-tap) + `.gn-tap` (`min-height: 44px` untuk tautan teks ramping) + `.gn-touch` (perluasan hit-area ±4px via pseudo-element, visual tombol kecil tetap ramping); blok `(hover: none)` membungkam gerak hover `mi-press/mi-lift/mi-pop` yang bisa nyangkut setelah tap — warna & `:active` tetap hidup
+- **Kontrak 44px ditegakkan di 7 titik**: toggle tema/palet/menu header `h-10 → h-11` (44px) + `gn-touch` + `active:scale`, tombol skala jawab asesmen `min-h-10 → min-h-11`, tombol mulai ulang UWA-7 `min-h-9 → min-h-11`, dua tombol PengaturanPrivasi `min-h-10 → min-h-11`, tombol unggah media-library `h-10 → h-11`, tautan kembali CMS & lihat pratinjau post-editor `h-9 → h-11`; tautan footer (situs/ekosistem/legal, 13 tautan) diberi `gn-tap` + mirror `active:translate-x-1`
+- **Hover bukan satu-satunya jalan — 22 konteks diberi pasangan `active:`**: tautan inline alat (asesmen ×2, UMEA ×1), tautan privasi/cookie banner ×2, toolbar blok CMS ×4 (+ `gn-touch` pada tombol ikon kecil), toolbar format rich-text ×1, aksi editor ×5, tiga tautan 404, beranda offline, kartu peta situs beranda ×2, chip berita ×2, CTA berdiskusi tentang — sentuhan kini selalu punya jawaban yang sama dengan hover
+- **Anti-lompat iOS**: panggung sticky scroll-story `h-screen` berpasangan `h-dvh` (`supports-[height:100dvh]:h-dvh`) — tinggi mengikuti viewport nyata saat toolbar muncul/hilang; `viewportFit: "cover"` di layout.tsx agar `env(safe-area-inset-*)` hidup di perangkat notch
+- **Tetangga mundur dari zona jempol**: BackToTop `bottom-20 right-4` di layar sempit (kembali `bottom-6 right-6` di lg), ConsentBanner mengambang `bottom-20` di mobile — tidak ada dua aksi berebut satu titik; dock `z-40` di bawah sheet/dialog Radix & banner
+- **Auditor statis `scripts/audit_mobile_pass.py`** — 6 pengukuran di 93 berkas publik (ui/ & internal/ dikecualikan, dikunci di spesifikasi): (1) touch target ≥44px — elemen interaktif berkelas h-8/9/10 tanpa penyelamat = keras, parser tag JSX sadar kutip & kurung; (2) hover-only — kontrol native ber-hover tanpa active:/focus = keras; (3) tanpa scroll horizontal — w-[N>360px] non-dekoratif = keras, tabel min-w wajib wrapper overflow-x-auto, h-screen wajib h-dvh; (4) kontrak CSS mobile — clip/coarse/hover-none/keyframes dock transform-only/guard RM/safe-area; (5) zona jempol — kontrak dock 8 poin + header mendengar gn:menu + tetangga mundur; (6) viewport-fit & versi sinkron; riwayat `scripts/mobile-results.json` — hasil akhir **LULUS: nol temuan** (auditor menemukan & menuntaskan 29 temuan keras saat pertama jalan)
+- **Spesifikasi terkunci** `docs/brand/mobile-pass.md`: doktrin jempol pusat gravitasi, anatomi tiga lapis (kontrak CSS/dock/penataan tetangga), kontrak 44px (sumber WCAG/HIG/Material), kontrak sentuhan bermerek 4 poin, kontrak tanpa scroll horizontal, tabel zona jempol, matriks uji 6 perangkat (iPhone SE → foldable), lingkup audit dikunci, Do/Don't, prosedur eksekusi ulang
+- **Perbaikan pembawa lampu**: `versi.ts` tertinggal di `v1.7.0.45` sejak Day 46 — kini `v1.7.0.48` + `HARI_ROADMAP = 48`; footer publik, health endpoint, dan pelabelan rilis log error kembali sinkron dengan WORKLOG
+
+**Pakar:** `D33` Responsive & Mobile UX (150 th) · `D28` UX Architecture & Information Design (150 th)
 
 ### #047 · Day 47 · Sab 26 Des 2026 · `v1.7.0.46 → v1.7.0.47`
 

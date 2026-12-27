@@ -21,6 +21,8 @@
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "contrast": "python3 tools/contrast.py",
     "budget": "python3 tools/budget.py",
+    "mobile": "python3 scripts/audit_mobile_pass.py",
+    "loading": "python3 scripts/audit_loading.py",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
     "lint": "eslint .",
     "test": "bun scripts/test-analitik.ts",

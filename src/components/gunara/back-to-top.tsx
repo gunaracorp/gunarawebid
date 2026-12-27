@@ -27,6 +27,9 @@ export function BackToTop() {
   const R = 20;
   const CIRC = 2 * Math.PI * R;
 
+  // Day 48: di layar sempit tombol naik di atas Dock Jempol (h-14 + jarak)
+  // supaya keduanya tidak berebut zona jempol; di lg kembali ke posisi
+  // kanan-bawah baku. Target sentuh h-12 = 48 px — di atas kontrak 44 px.
   return (
     <button
       type="button"
@@ -35,7 +38,7 @@ export function BackToTop() {
       }
       aria-label="Kembali ke bagian atas halaman"
       title="Kembali ke atas"
-      className={`mi-ring fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254872] bg-[#060d1f]/90 text-[#e6eef8] shadow-xl shadow-black/30 backdrop-blur transition-[transform,border-color,color,opacity] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.92] ${
+      className={`mi-ring fixed bottom-20 right-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254872] bg-[#060d1f]/90 text-[#e6eef8] shadow-xl shadow-black/30 backdrop-blur transition-[transform,border-color,color,opacity] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.92] lg:bottom-6 lg:right-6 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

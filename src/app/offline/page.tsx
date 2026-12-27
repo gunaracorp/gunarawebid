@@ -44,7 +44,7 @@ export default function OfflinePage() {
             <TombolMuatUlang />
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-6 text-sm font-semibold transition-colors hover:bg-accent"
+              className="mi-ring inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary px-6 text-sm font-semibold transition-colors hover:bg-accent active:bg-accent active:scale-[0.98]"
             >
               <Home className="h-4 w-4" aria-hidden />
               Beranda

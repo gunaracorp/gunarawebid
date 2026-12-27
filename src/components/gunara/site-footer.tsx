@@ -3,6 +3,7 @@ import { GunaraMonogram, SiteHeader } from "@/components/gunara/site-header";
 import { NAV_LINKS, EKOSISTEM_LINKS } from "@/components/gunara/nav-links";
 import { ScrollProgress } from "@/components/gunara/scroll-progress";
 import { BackToTop } from "@/components/gunara/back-to-top";
+import { DockJempol } from "@/components/gunara/dock-jempol";
 import { VERSI } from "@/lib/versi";
 import { FormBuletin } from "@/components/gunara/form-buletin";
 import { CommandPalettePublik } from "@/components/gunara/command-palette-publik";
@@ -26,6 +27,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       </main>
       <SiteFooter />
       <BackToTop />
+      <DockJempol />
       <CommandPalettePublik />
     </div>
   );
@@ -69,7 +71,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
+                    className="gn-tap inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] active:translate-x-1 dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </Link>
@@ -89,7 +91,7 @@ export function SiteFooter() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
+                    className="gn-tap inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] active:translate-x-1 dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </a>
@@ -107,7 +109,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
+                    className="gn-tap inline-block text-sm text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[var(--gn-amber-700)] active:translate-x-1 dark:hover:text-[var(--gn-amber-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gn-amber-500)]"
                   >
                     {l.label}
                   </Link>

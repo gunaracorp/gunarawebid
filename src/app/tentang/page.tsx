@@ -171,7 +171,7 @@ export default function TentangPage() {
           <Reveal delay={0.15} className="mt-10 text-center">
             <Link
               href="/kontak"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03]"
+              className="mi-ring inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--gn-amber-500)] px-8 py-3.5 text-sm font-bold text-[var(--gn-navy-900)] shadow-xl shadow-amber-500/25 transition-transform hover:scale-[1.03] active:scale-[0.96]"
             >
               Berdiskusi dengan Arsitek
               <ArrowRight className="h-4 w-4" aria-hidden />

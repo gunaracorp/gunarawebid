@@ -77,7 +77,7 @@ function DaftarEditor<T>(props: {
               type="button"
               aria-label="Hapus entri"
               onClick={() => onChange(items.filter((_, j) => j !== i))}
-              className="absolute -right-1 -top-1 rounded-lg border border-[#254872] bg-[#060d1f] p-1 text-[#5c87b8] hover:border-red-500/60 hover:text-red-300"
+              className="gn-touch absolute -right-1 -top-1 rounded-lg border border-[#254872] bg-[#060d1f] p-1 text-[#5c87b8] transition-colors hover:border-red-500/60 hover:text-red-300 active:scale-90 active:text-red-300"
             >
               <X className="h-3 w-3" />
             </button>
@@ -87,7 +87,7 @@ function DaftarEditor<T>(props: {
       <button
         type="button"
         onClick={() => onChange([...items, buat()])}
-        className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#254872] px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#5c87b8] transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-[var(--gn-amber-400)]"
+        className="mi-ring inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#254872] px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#5c87b8] transition-colors hover:border-[var(--gn-amber-500)]/60 hover:text-[var(--gn-amber-400)] active:scale-[0.97] active:text-[var(--gn-amber-400)]"
       >
         <Plus className="h-3 w-3" /> {labelTambah.toUpperCase()}
       </button>
@@ -295,7 +295,7 @@ function EditorIsi(props: {
             <button
               type="button"
               onClick={() => setPilihMedia(true)}
-              className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#254872] bg-[#060d1f] text-[#5c87b8] hover:border-[var(--gn-amber-500)]/60"
+              className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#254872] bg-[#060d1f] text-[#5c87b8] transition-colors hover:border-[var(--gn-amber-500)]/60 active:border-[var(--gn-amber-500)] active:text-[var(--gn-amber-400)]"
               aria-label="Pilih gambar dari pustaka"
             >
               {block.mediaId ? (
@@ -709,10 +709,10 @@ function KontrolBtn(props: {
       onClick={props.onClick}
       disabled={props.disabled}
       className={cn(
-        "rounded-lg p-1.5 transition-colors disabled:opacity-30",
+        "gn-touch rounded-lg p-1.5 transition-colors disabled:opacity-30",
         props.danger
-          ? "text-[#5c87b8] hover:border-red-500/60 hover:text-red-300"
-          : "text-[#5c87b8] hover:text-[var(--gn-amber-400)]"
+          ? "text-[#5c87b8] hover:border-red-500/60 hover:text-red-300 active:text-red-300"
+          : "text-[#5c87b8] hover:text-[var(--gn-amber-400)] active:text-[var(--gn-amber-600)]"
       )}
     >
       {props.children}

@@ -276,7 +276,7 @@ export function KalkulatorUmea() {
           <Link
             href="/kontak"
             onClick={() => lacak("cta_klik", "umea-kalkulator-konsultasi")}
-            className="inline-flex items-center gap-1 font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline dark:text-[var(--gn-amber-400)]"
+            className="inline-flex items-center gap-1 font-semibold text-[var(--gn-amber-700)] underline-offset-2 hover:underline active:underline dark:text-[var(--gn-amber-400)]"
           >
             Masuk lewat kanal konsultasi <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </Link>

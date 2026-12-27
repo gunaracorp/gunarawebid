@@ -107,7 +107,7 @@ export function RichTextarea(props: {
                 "inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors",
                 nyala
                   ? "border-[var(--gn-amber-500)]/70 bg-[color-mix(in_srgb,var(--gn-amber-500)_14%,transparent)] text-[var(--gn-amber-400)]"
-                  : "border-[#254872] bg-[#060d1f] text-[#8fa8c6] hover:border-[var(--gn-amber-500)]/50 hover:text-[var(--gn-amber-400)]"
+                  : "border-[#254872] bg-[#060d1f] text-[#8fa8c6] hover:border-[var(--gn-amber-500)]/50 hover:text-[var(--gn-amber-400)] active:scale-[0.92] active:border-[var(--gn-amber-500)]/50 active:text-[var(--gn-amber-400)]"
               )}
             >
               <b.icon className="h-3.5 w-3.5" />
