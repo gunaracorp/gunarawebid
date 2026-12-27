@@ -12,6 +12,11 @@
 
 import { hariIni, rentangHari, sha256Hex } from "@/lib/analitik";
 import { VERSI } from "@/lib/versi";
+import {
+  kategoriDariPesan,
+  KATEGORI_ERROR,
+  type KategoriError,
+} from "@/lib/kategori-error";
 
 /** Sumber error yang dikenal — gerbang validasi endpoint log. */
 export const SUMBER_VALID = new Set(["client", "api", "server"]);
@@ -60,13 +65,15 @@ export async function catatError(input: InputError): Promise<void> {
   }
 }
 
-/** Ringkasan error 30 hari untuk dasbor & error budget. */
+/** Ringkasan error 30 hari untuk dasbor & error budget — kini terkategorikan
+ *  (Day 49): setiap sidang membawa kategori dan distribusi per kategori
+ *  dihitung dari SELURUH baris 30 hari, bukan hanya 25 daftar teratas. */
 export async function ringkasanError() {
   const prisma = await db();
   const hariAwal = rentangHari(30)[0];
   const hari14 = rentangHari(14);
 
-  const [daftar, total30, perHari, perSumber] = await Promise.all([
+  const [daftar, total30, perHari, perSumber, baris30] = await Promise.all([
     prisma.logError.findMany({
       orderBy: { terakhir: "desc" },
       take: 25,
@@ -80,17 +87,39 @@ export async function ringkasanError() {
       orderBy: { day: "asc" },
     }),
     prisma.logError.groupBy({ by: ["sumber"], _sum: { hitung: true }, where: { day: { gte: hariAwal } } }),
+    // Seluruh sidang 30 hari — kecil (sidang unik), cukup untuk agregasi kategori.
+    prisma.logError.findMany({
+      where: { day: { gte: hariAwal } },
+      select: { pesan: true, stack: true, hitung: true },
+    }),
   ]);
+
+  // Distribusi kategori — klasifikasi berbasis pola pesan/stack (kategori-error.ts).
+  const petaKategori = new Map<KategoriError, number>(KATEGORI_ERROR.map((k) => [k, 0]));
+  for (const baris of baris30) {
+    const k = kategoriDariPesan(baris.pesan, baris.stack);
+    petaKategori.set(k, (petaKategori.get(k) ?? 0) + baris.hitung);
+  }
+  const perKategori = KATEGORI_ERROR.map((k) => ({
+    kategori: k,
+    hitung: petaKategori.get(k) ?? 0,
+  }));
 
   const total = total30._sum.hitung ?? 0;
   const petaHari = new Map(perHari.map((r) => [r.day, r._sum.hitung ?? 0]));
   const seri14 = hari14.map((d) => ({ hari: d, error: petaHari.get(d) ?? 0 }));
 
+  const daftarKategori = daftar.map((e) => ({
+    ...e,
+    kategori: kategoriDariPesan(e.pesan, e.stack),
+  }));
+
   return {
-    daftar,
+    daftar: daftarKategori,
     total30: total,
     seri14,
     perSumber,
+    perKategori,
     budgetTerpakaiPersen: Math.min(100, Math.round((total / ANGGARAN_ERROR_30HARI) * 100)),
     anggaran: ANGGARAN_ERROR_30HARI,
   };

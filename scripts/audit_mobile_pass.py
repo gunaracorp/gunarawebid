@@ -541,12 +541,22 @@ def audit_viewport_versi() -> list[dict]:
             "berat": "keras",
             "detail": "layout.tsx tanpa viewport-fit: cover — env(safe-area-*) mati di iPhone",
         })
-    v = isi(BERKAS_VERSI)
-    if f'VERSI = "{VERSI_HARI_INI}"' not in v:
+    # Day 49: verifikasi format konsisten v1.7.0.{HARI_ROADMAP} — versi maju
+    # tiap hari, jadi yang dituntut adalah SINKRON (footer/pelabelan rilis
+    # selalu cocok dengan WORKLOG), bukan angka keras yang basi tiap hari.
+    m = re.search(r'VERSI = "(v\d+\.\d+\.(\d+)\.(\d+))"', isi(BERKAS_VERSI))
+    m_hari = re.search(r"HARI_ROADMAP = (\d+)", isi(BERKAS_VERSI))
+    if not m or not m_hari:
         temuan.append({
             "jenis": "VERSI_TERSELINGKUH",
             "berat": "keras",
-            "detail": f"versi.ts tidak menyatakan {VERSI_HARI_INI} — footer & pelabelan rilis basi",
+            "detail": "versi.ts tidak bisa dibaca (pola VERSI/HARI_ROADMAP hilang) — footer & pelabelan rilis basi",
+        })
+    elif m.group(3) != m_hari.group(1):
+        temuan.append({
+            "jenis": "VERSI_TERSELINGKUH",
+            "berat": "keras",
+            "detail": f"versi.ts {m.group(1)} tidak sinkron dengan HARI_ROADMAP={m_hari.group(1)} — angka akhir versi wajib sama dengan hari roadmap",
         })
     return temuan
 

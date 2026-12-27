@@ -5,12 +5,30 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.48` (Day 48 selesai — Mobile Experience Pass)
+- **Versi saat ini:** `v1.7.0.49` (Day 49 selesai — 404 & Error States)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 48/99 hari
+- **Progres:** 49/99 hari
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #049 · Day 49 · Sel 29 Des 2026 · `v1.7.0.48 → v1.7.0.49`
+
+**Judul:** 404 & Error States — Kegagalan Punya Tata Bahasa (BUILD: error states)
+
+**Hasil:**
+- **Terminal Pencari Jalan** (`terminal-404.tsx`, komponen baru + `not-found.tsx` didesain ulang): halaman 404 kini jendela terminal G-DOS — bar judul titik status, boot log, kursor amber berkedip — yang memindai alamat yang salah dan menawarkan jalan keluar; tiga lantai sesuai doktrin situs: tanpa JS server mengirim blok statis (`SCAN` menunggu, `STATUS: ALAMAT TIDAK DIKENAL`, tiga pintu cepat), markup klien pertama identik via gerbang `useSyncExternalStore` (pola Day 44/46), setelah hidrasi `usePathname` membaca alamat asli dan `aria-live` mengumumkan hasil; CTA trio (Beranda primer amber / Peta Ekosistem / Dukungan) + enam kartu pintu cepat — semua rute dari `RUTE_PUBLIK`, kontrak Day 48 tetap hidup di halaman kegagalan (CTA `min-h-12`, kartu `gn-touch min-h-14`, tautan terminal `gn-tap min-h-11`)
+- **Mesin saran rute terdekat** (`saran-rute.ts` + `rute-publik.ts`, lib baru): 15 rute resmi sebagai sumber kebenaran tunggal dengan kata kunci bantu; tiga sinyal kemiripan digabung — Levenshtein antar alamat ternormalisasi (typo & huruf hilang), substring (`/blog/tulis ⊃ /blog`, +0.18), kata kunci (+0.22), sub-path keluarga (+0.06) — klem 0..1; ambang 0.34 menjaga saran yang layak: di bawahnya terminal jujur `ROUTE SERUPA: TIDAK ADA` dan menawarkan pintu cepat, bukan saran palsu; maks 3 saran urut skor dengan tie-break leksikal (hasil stabil antar render); fungsi murni tanpa I/O
+- **Error boundary publik didesain ulang** (`error.tsx`): kategori diklasifikasi otomatis (`kategoriDariPesan`) → pesan MANUSIAWI per kategori (`PESAN_MANUSIAWI`) menggantikan kalimat generik — pengguna tahu apa yang terjadi dan apa yang bisa dilakukan; log terminal ringkas dua-tiga baris (jujur tanpa dump stack); digest ditampilkan dengan ajakan dikutip ke dukungan; CTA trio wajib — Muat Ulang (reset), Beranda, DAN DUKUNGAN `/kontak` (tugas roadmap "CTA dukungan"); laporan ke `gn:error` kini terkategori: `[error-boundary] [KATEGORI] pesan`
+- **Global-error boundary baru** (`global-error.tsx`): lapisan terakhir yang menangkap kegagalan ROOT LAYOUT (header/footer/provider) — sebelumnya tidak ada; wajib merender `<html><body>` sendiri + mengimpor `globals.css` karena root layout digantikan penuh; kontrak sama: kategori → pesan manusiawi → laporan `gn:error` → Muat Ulang Penuh + Gerbang Utama + dukungan
+- **Kategori error enam pintu** (`kategori-error.ts`, lib baru): kategori TERTUTUP — RENDER, JARINGAN, HIDRASI, SUMBERDAYA, AUTENTIKASI, LAINNYA (jaring pengaman — klasifikasi selalu beri jawaban); pemetaan pola pesan/stack diuji berurutan dari yang paling spesifik; `LABEL_KATEGORI` + `PESAN_MANUSIAWI` lengkap per kategori; klasifikasi dilakukan saat PEMBACAAN — tanpa migrasi schema, berlaku surut ke data lama (pengganti Sentry internal sesuai filosofi tanpa pihak ketiga Day 08)
+- **Dasbor observabilitas terkategorikan** (`observabilitas.ts` + halaman observabilitas): `ringkasanError` kini menghitung distribusi per kategori dari SELURUH sidang 30 hari (bukan 25 teratas) + setiap sidang membawa kategorinya; dasbor menambah section "Distribusi Kategori — 30 Hari" (enam bar horizontal amber dengan `aria-label` per bar) dan chip kategori amber pada tiap sidang — arus perbaikan terbaca, bukan sekadar jumlah
+- **Kontrak CSS error** (`globals.css` § 404 & ERROR STATES): keyframes `gn-term-baris` (baris muncul berurutan — transform+opacity SAJA, 320ms `--ease-out-soft`, delay bertingkat) dan `gn-kursor` (kedip opacity SAJA, `steps(1)` 1.1s — tanpa scale/blur); keduanya mati penuh di guard `prefers-reduced-motion`; tanpa animasi JS di terminal (tanpa requestAnimationFrame) — gerak hanya CSS, JS hanya mengganti konten
+- **Auditor statis `scripts/audit_error_states.py`** — 6 pengukuran pada 11 berkas tetap: (1) kontrak 404 — PublicShell/Terminal404/VERSI/CTA trio/pintu cepat ≥9 tautan/min-h 44px/rute wajib resmi dari RUTE_PUBLIK; (2) saran route — Levenshtein/ambang eksplisit/maks 3/gerbang hidrasi/aria-live/gn-tap/tanpa animasi JS; (3) error boundary — gn:error terkategori/pesan manusiawi/CTA dukungan/digest/global-error wajib ada dengan `<html>` sendiri; (4) kategori — enam pintu tertutup/LAINNYA wajib/distribusi dari seluruh baris/dasbor chip+aria-label; (5) kontrak CSS — keyframes GPU-only + guard RM + steps(1); (6) versi — v1.7.0.49 + HARI_ROADMAP=49 + larangan angka versi keras di 404; riwayat `scripts/error-results.json` — hasil akhir **LULUS: nol temuan keras**
+- **Pengukuran versi auditor mobile dinaikkan** (`audit_mobile_pass.py` Day 48→49): dari angka keras `v1.7.0.48` (basi tiap hari) ke **sinkron format** — `versi.ts` wajib memenuhi `v1.7.0.{HARI_ROADMAP}`; makna pengukuran tetap (footer & pelabelan rilis wajib sinkron) tanpa perbaikan manual tiap hari; terdokumentasi di spesifikasi §9
+- **Spesifikasi terkunci** `docs/brand/error-states.md`: doktrin kegagalan punya tata bahasa, anatomi tiga pintu (404/boundary/global), kontrak 404 tujuh poin, mesin saran (tiga sinyal + ambang), kontrak boundary (tabel), kategori enam pintu (tabel pola + pesan), kontrak gerak, alur laporan→perbaikan, Do/Don't, lingkup audit dikunci, prosedur eksekusi ulang
+
+**Pakar:** `D28` UX Architecture & Information Design (150 th) · `C21` Error Handling & Resilience (150 th)
 
 ### #048 · Day 48 · Sen 28 Des 2026 · `v1.7.0.47 → v1.7.0.48`
 

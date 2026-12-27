@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Activity, Gauge, ShieldAlert, Wrench } from "lucide-react";
 import { db } from "@/lib/db";
 import { ringkasanError } from "@/lib/observabilitas";
+import { LABEL_KATEGORI } from "@/lib/kategori-error";
 import { GrafikError } from "@/components/gunara/grafik-error";
 
 export const dynamic = "force-dynamic";
@@ -133,6 +134,46 @@ export default async function InternalObservabilitasPage() {
         <GrafikError data={r.seri14.map((d) => ({ ...d, label: d.hari.slice(8) }))} />
       </section>
 
+      {/* Distribusi kategori (Day 49) — arah perbaikan terbaca, bukan sekadar jumlah */}
+      <section aria-labelledby="judul-err-kategori" className="rounded-3xl border border-[#1b3455] bg-[#0a1628] p-7">
+        <h2 id="judul-err-kategori" className="font-display text-lg font-bold">
+          Distribusi Kategori — 30 Hari
+        </h2>
+        <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#5c87b8]">
+        ENAM PINTU KEGAGALAN · KLASIFIKASI POLA PESAN · ARUS PERBAIKAN DIBAYAR DULUAN
+        </p>
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {r.perKategori.map((k) => {
+            const maks = Math.max(...r.perKategori.map((x) => x.hitung), 1);
+            const persen = Math.round((k.hitung / maks) * 100);
+            return (
+              <li
+                key={k.kategori}
+                className="rounded-xl border border-[#12233d] bg-[#060d1f] px-4 py-3"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#e6eef8]">
+                    {k.kategori}
+                    <span className="ml-2 font-normal text-[#a9bcd6]">{LABEL_KATEGORI[k.kategori]}</span>
+                  </p>
+                  <span className="font-mono text-xs tabular-nums text-[var(--gn-amber-400)]">{k.hitung}</span>
+                </div>
+                <div
+                  className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#12233d]"
+                  role="img"
+                  aria-label={`${k.kategori}: ${k.hitung} kejadian`}
+                >
+                  <div
+                    className="h-full rounded-full bg-[var(--gn-amber-500)]"
+                    style={{ width: `${Math.max(persen, k.hitung > 0 ? 4 : 0)}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* Daftar error */}
       <section aria-labelledby="judul-err-daftar" className="rounded-3xl border border-[#1b3455] bg-[#0a1628] p-7">
         <h2 id="judul-err-daftar" className="font-display text-lg font-bold">
@@ -143,8 +184,13 @@ export default async function InternalObservabilitasPage() {
             <li key={e.pesan} className="rounded-xl border border-[#12233d] bg-[#060d1f] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-xs font-bold text-[#e6eef8]">{e.pesan.slice(0, 160)}</p>
-                <span className="rounded-full border border-[#1b3455] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a9bcd6]">
-                  {e.sumber} · ×{e.hitung}
+                <span className="flex items-center gap-1.5">
+                  <span className="rounded-full border border-[var(--gn-amber-500)]/40 bg-[var(--gn-amber-500)]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--gn-amber-300)]">
+                    {e.kategori}
+                  </span>
+                  <span className="rounded-full border border-[#1b3455] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a9bcd6]">
+                    {e.sumber} · ×{e.hitung}
+                  </span>
                 </span>
               </div>
               <p className="mt-2 font-mono text-[10px] leading-relaxed text-[#5c87b8]">

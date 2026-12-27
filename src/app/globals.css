@@ -596,3 +596,56 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--gn-navy-400) transparent;
 }
+
+/* ── 404 & ERROR STATES — Day 49 (Fase 5) ─────────────────────────────
+   Doktrin: "kegagalan punya tata bahasa" (D28 · C21). Terminal G-DOS
+   di halaman 404 & error boundary membantu menemukan jalan, bukan
+   dinding mati. Dua kontrak gerak yang dijaga blok ini (diaudit
+   scripts/audit_error_states.py):
+
+   1. BARIS TERMINAL — gn-term-baris muncul berurutan: transform +
+      opacity SAJA (kontrak GPU-only Fase 4), durasi 320 ms.
+   2. KURSOR TERMINAL — gn-kursor kedip via opacity saja (steps(1),
+      tanpa scale/blur); keduanya dimatikan penuh di
+      prefers-reduced-motion — teks tetap terbaca statis. */
+@keyframes gn-term-baris {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.gn-term-baris {
+  animation: gn-term-baris 320ms var(--ease-out-soft) both;
+}
+
+@keyframes gn-kursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.gn-term-kursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  background: var(--gn-amber-300);
+  vertical-align: text-bottom;
+  animation: gn-kursor 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gn-term-baris,
+  .gn-term-kursor {
+    animation: none;
+  }
+}

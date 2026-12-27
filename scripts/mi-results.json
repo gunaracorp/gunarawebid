@@ -2,13 +2,13 @@
   "hari": 45,
   "versi": "v1.7.0.45",
   "ringkasan": {
-    "berkas_tsx": 170,
-    "elemen_interaktif": 106,
-    "hover": 302,
-    "active": 107,
-    "fokus": 261,
+    "berkas_tsx": 172,
+    "elemen_interaktif": 107,
+    "hover": 318,
+    "active": 122,
+    "fokus": 273,
     "disabled": 59,
-    "berkas_mi": 24,
+    "berkas_mi": 27,
     "durasi_liar": 0,
     "fokus_gagal": 0
   },
@@ -342,11 +342,13 @@
     {
       "berkas": "src/app/error.tsx",
       "elemen_interaktif": 1,
-      "hover": 2,
-      "active": 1,
-      "fokus": 3,
+      "hover": 6,
+      "active": 5,
+      "fokus": 6,
       "disabled": 0,
-      "mi_utilities": [],
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [
         "150"
       ],
@@ -391,6 +393,24 @@
       "fokus": 9,
       "disabled": 0,
       "mi_utilities": [],
+      "durasi_terpakai": [
+        "150"
+      ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/global-error.tsx",
+      "elemen_interaktif": 1,
+      "hover": 6,
+      "active": 5,
+      "fokus": 6,
+      "disabled": 0,
+      "mi_utilities": [
+        "mi-ring"
+      ],
       "durasi_terpakai": [
         "150"
       ],
@@ -938,14 +958,16 @@
     {
       "berkas": "src/app/not-found.tsx",
       "elemen_interaktif": 0,
-      "hover": 5,
-      "active": 5,
-      "fokus": 3,
+      "hover": 9,
+      "active": 9,
+      "fokus": 4,
       "disabled": 0,
       "mi_utilities": [
         "mi-ring"
       ],
-      "durasi_terpakai": [],
+      "durasi_terpakai": [
+        "150"
+      ],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,
@@ -1803,6 +1825,24 @@
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": true,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/components/gunara/terminal-404.tsx",
+      "elemen_interaktif": 0,
+      "hover": 2,
+      "active": 2,
+      "fokus": 2,
+      "disabled": 0,
+      "mi_utilities": [
+        "mi-ring"
+      ],
+      "durasi_terpakai": [
+        "150"
+      ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
       "alasan_delegasi": ""
     },
     {
