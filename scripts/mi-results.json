@@ -2,7 +2,7 @@
   "hari": 45,
   "versi": "v1.7.0.45",
   "ringkasan": {
-    "berkas_tsx": 172,
+    "berkas_tsx": 173,
     "elemen_interaktif": 107,
     "hover": 318,
     "active": 122,
@@ -750,6 +750,20 @@
       "durasi_terpakai": [
         "150"
       ],
+      "durasi_liar": [],
+      "fokus_gagal": false,
+      "delegasi_fokus": false,
+      "alasan_delegasi": ""
+    },
+    {
+      "berkas": "src/app/internal/(panel)/ux-testing/page.tsx",
+      "elemen_interaktif": 0,
+      "hover": 0,
+      "active": 0,
+      "fokus": 0,
+      "disabled": 0,
+      "mi_utilities": [],
+      "durasi_terpakai": [],
       "durasi_liar": [],
       "fokus_gagal": false,
       "delegasi_fokus": false,

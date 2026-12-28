@@ -89,6 +89,10 @@
       "aksesibel": true
     },
     {
+      "rute": "src/app/internal/(panel)/ux-testing",
+      "aksesibel": true
+    },
+    {
       "rute": "src/app/internal/login",
       "aksesibel": true
     },

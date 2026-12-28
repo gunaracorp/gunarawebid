@@ -69,6 +69,8 @@
 - **Mobile Experience Pass** — dock jempol: tiga aksi utama (menu, ⌘K, konsultasi) di seperempat bawah layar dengan safe-area iPhone; kontrak touch target ≥44px, tap-highlight bermerek di `(pointer: coarse)`, konteks hover selalu berpasangan `active:`; `overflow-x: clip` menjamin nol scroll horizontal dari iPhone SE sampai foldable; audit statis `audit_mobile_pass.py` memindai 93 berkas publik (Day 48).
 - **404 & Error States Bermerek** — terminal G-DOS di 404 memindai alamat dan menawarkan tiga rute terdekat dengan persen kemiripan (Levenshtein + substring + kata kunci atas 15 rute resmi); error boundary publik & global dengan pesan manusiawi per kategori, digest, dan CTA dukungan; setiap error terkategorikan enam pintu (RENDER/JARINGAN/HIDRASI/SUMBERDAYA/AUTENTIKASI/LAINNYA) dan terbaca distribusinya di dasbor observabilitas; audit statis `audit_error_states.py` (Day 49).
 - **Aksesibilitas Pass 1** — situs dioperasikan penuh dengan keyboard: nol fokus ghost (elemen tersembunyi keluar dari urutan tab), overlay non-modal pakai semantik `region` (bukan dialog palsu), setiap perubahan dinamis diumumkan pembaca layar (salin warna, progres UWA-7, tier UMEA live, hasil asesmen); satu `h1` di seluruh 15 halaman publik; audit statis `audit_aksesibilitas.py` 7 pengukuran (Day 50).
+- **UX Testing Round 1** — kit testing terkunci: 5 peserta × 3 persona prospek, 5 skenario tugas dengan kriteria sukses & waktu target, temuan berprioritas P0/P1/P2 yang semuanya bersertifikat bukti kode (kalkulator tanpa salin hasil, form tanpa SLA, metodologi tanpa taut alat, hero tanpa audiens), kekuatan yang dijaga, dan backlog fase 6; dasbor `/internal/ux-testing` + protokol moderated think-aloud di `docs/brand/ux-testing.md` (Day 52, fase 5 ditutup).
+- **Autodeploy Vercel** — `vercel.json` mengunci framework nextjs, region `sin1`, autodeploy branch `main`, dan empat header keamanan di lapisan deploy: setiap push ke `main` langsung build + deploy tanpa langkah manual.
 - **Command Palette ⌘K Ganda** — palet publik (seluruh situs + alat + artikel jurnal) dan palet internal (CMS + dasbor) — satu gaya terminal G-DOS, dua wilayah.
 - **Suite Alat Interaktif** — Kalkulator Tier UMEA, UWA-7 Explorer (checklist tersimpan), dan Self-Assessment Maturity Digital: gratis, jalan di peramban, tanpa kirim data.
 - **Analitik Privasi-First** — tanpa cookie: IP di-hash garam harian, 14 event konversi terukur, dasbor internal + ekspor CSV; banner persetujuan GDPR/UU PDP dua pilihan.
@@ -321,7 +323,7 @@ Satu hari = satu roadmap = satu commit = satu entri worklog = satu kenaikan vers
 | [Roadmap PDF](docs/roadmap/gunara-os-roadmap-99-hari.pdf) | Dokumen desain lengkap 99 hari (35 halaman) |
 | [Brand Guideline PDF](docs/brand/gunara-brand-guideline.pdf) | Identitas navy-amber v1.0 (9 halaman) |
 
-**Status saat ini:** `v1.7.0.50` · Day 50 (Aksesibilitas Pass 1 — keyboard penuh, pengumuman dinamis, satu h1 per halaman) dieksekusi forward · Progres 50/99 hari — SETENGAH JALAN.
+**Status saat ini:** `v1.7.0.52` · Day 52 (UX Testing Round 1 — kit terkunci, temuan berprioritas berbukti, backlog fase 6) dieksekusi forward · Progres 52/99 hari — **FASE 5 DITUTUP** (Day 51 Sound Design opsional dilewati keputusan pemilik) · Berikutnya: Fase 6 Mesin Konversi (Day 53–62).
 
 **Protokol lanjutan:** buka sesi baru dengan perintah `LANJUTKAN GUNARA-OS DAY-XX` —
 seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/versi.
@@ -367,6 +369,7 @@ seluruh hari tersisa dieksekusi berurutan, lengkap dengan update README/worklog/
 - [x] Mobile experience pass: dock jempol + kontrak 44px + hover/active pasangan + nol overflow horizontal (Day 48)
 - [x] 404 & error states: terminal pencari jalan + saran rute terdekat + boundary global + kategori enam pintu (Day 49)
 - [x] Aksesibilitas pass 1: nol fokus ghost + pengumuman dinamis + semantik overlay + satu h1 per halaman (Day 50)
+- [x] UX testing round 1: kit terkunci 5 peserta × 5 skenario + temuan berprioritas berbukti + backlog fase 6 — fase 5 ditutup (Day 52)
 - [ ] Foto profil resmi menggantikan placeholder (terjadwal ulang di roadmap 99 hari)
 - [ ] Halaman Gunara OS di juraganwebsite.web.id → Day 73
 - [ ] Multi-bahasa (id / en) via `next-intl` → Day 29

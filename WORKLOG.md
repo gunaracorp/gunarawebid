@@ -5,12 +5,28 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.50` (Day 50 selesai — Aksesibilitas Pass 1)
-- **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 50/99 hari — SETENGAH JALAN
+- **Versi saat ini:** `v1.7.0.52` (Day 52 selesai — UX Testing Round 1)
+- **Fase aktif:** Fase 5 (UX & Pengujian) DITUTUP Day 52 — masuk Fase 6 Mesin Konversi (Day 53–62)
+- **Progres:** 52/99 hari — SETENGAH JALAN LEWAT (Day 51 Sound Design bersifat opsional, dilewati keputusan pemilik — kit & preferensi dapat dieksekusi kapan pun tanpa menggeser urutan)
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #052 · Day 52 · Jum 1 Jan 2027 · `v1.7.0.50 → v1.7.0.52`
+
+**Judul:** UX Testing Round 1 — Kebenaran dari Manusia Nyata, Fase 5 Ditutup (BUILD: ux testing)
+
+**Hasil:**
+- **Kit testing terkunci sebagai satu sumber kebenaran** (`ux-testing.ts`, lib baru): rencana rekrutmen 5 peserta atas 3 persona prospek ROADMAP (2 konsultan, 2 pemilik usaha, 1 pengelola organisasi — tiap peserta membawa latar, motivasi, ukuran sukses), 5 skenario tugas terkunci (U-01 pahami Gunara ≤60 dtk → U-02 metodologi → U-03 self-assessment sampai hasil → U-04 kalkulator + bawa hasil keluar → U-05 kontak tanpa menu; tiap skenario: kalimat tugas dibacakan persis, rute mulai, langkah kunci, kriteria sukses, waktu target, isyarat bahaya), temuan Round 1 berprioritas, kekuatan yang wajib dijaga, backlog fase 6 — semuanya fungsi murni tanpa I/O, dasbor hanya membaca
+- **Round 1 dijalankan sebagai walkthrough struktural dengan bukti kode** (bukan opini): setiap temuan membawa berkas + kejadian yang bisa diperiksa ulang — T1 kalkulator UMEA tanpa cara membawa hasil keluar (pencarian salin/unduh/cetak di `umea-kalkulator.tsx` bernilai nol — hasil mati di peramban, momen konversi terpanas hilang; P1 FRIKSI), T2 form kontak tanpa ekspektasi waktu jawaban (pesan sukses hanya "akan dijawab dari jalur yang tepat" tanpa garis waktu; P1 FRIKSI), T3 halaman metodologi tidak menautkan satu pun alat interaktif (nol `href="/alat/*"` — funnel teori→praktik putus; P2 PELUANG), T4 hero belum menyebut untuk siapa situs ini (h1 + sub hanya produk, tanpa audiens/manfaat; P2 KEBINGUNGAN); keempatnya dipetakan ke Fase 6 Mesin Konversi (Day 53–62) — B-01 salin ringkasan kalkulator (pola `use-salin-optimis` Day 47 + pengumuman sr-only Day 50), B-02 SLA waktu jawaban form, B-03 CTA alat di metodologi, B-04 kalimat audiens hero, B-05 eksekusi sesi manusia nyata 5 peserta
+- **Kekuatan yang wajib dijaga dicatat selaras** — hasil asesmen menawarkan langkah berikutnya (`/alat/umea` + `/kontak` di `asesmen.tsx`), ContactCta hadir di 4 jalur utama, kontrak sentuh 44px Day 48–50 hidup di semua CTA, form kontak lengkap label + sukses optimis: iterasi fase 6 dilarang merusak hal yang sudah benar
+- **Dasbor panel baru** (`/internal/ux-testing`, halaman baru): h1 "UX Testing Round 1" + kicker PROTOKOL TERKUNCI · FASE 5 DITUTUP, empat kartu ringkasan (peserta/skenario/temuan/backlog dengan total target waktu dihitung dari lib), rencana rekrutmen 5 kartu persona, 5 kartu skenario (kutipan tugas berbingkai amber, kriteria sukses vs isyarat bahaya berdampingan, chip target waktu, penanda temuan per skenario), temuan berprioritas dengan chip warna P0 merah/P1 amber/P2 netral + BUKTI/DAMPAK/REKOMENDASI/SASARAN, backlog fase 6 (sumber → sasaran → status), kekuatan yang dijaga — semuanya `aria-labelledby` per seksi, satu h1, gaya dasbor observabilitas (#0a1628/#1b3455/amber)
+- **Sisipan infra deploy atas permintaan pemilik** (`vercel.json`, baru): framework nextjs terkunci, region `sin1` (terdekat Indonesia), autodeploy branch `main` eksplisit aktif, empat header keamanan di lapisan deploy (X-Content-Type-Options nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy kamera/mikrofon/geolokasi ditutup) — push ke `main` kini memicu build+deploy otomatis Vercel tanpa langkah manual
+- **Auditor statis `scripts/audit_ux_testing.py`** — 8 pengukuran: (1) kit persona — 5 peserta unik, tiga persona roadmap lengkap, tiap peserta latar+motivasi+ukuran sukses; (2) kit skenario — 5 skenario unik lengkap cerita/kriteria/target/isyarat bahaya, waktu target bilangan > 0, rute mulai valid; (3) temuan — ≥4 butir, prioritas & jenis TERTUTUP (P0/P1/P2; FRIKSI/KEBINGUNGAN/PELUANG), bukti+dampak+rekomendasi+sasaran wajib, skenarioId wajib menunjuk skenario nyata; (4) backlog — ≥5 butir, sumberTemuan wajib menunjuk temuan atau PROTOKOL; (5) dasbor panel — 13 kontrak wajib + tepat satu h1; (6) spesifikasi — ≥10 seksi + kata terkunci (moderated/think-aloud/friksi/kebingungan/P0-P2/tertutup tiga pintu/prosedur eksekusi ulang); (7) versi — BUILD == HARI_ROADMAP == 52; (8) sisipan deploy — vercel.json valid JSON, framework/region/autodeploy/header keamanan wajib; riwayat `scripts/ux-results.json` — hasil akhir **LULUS: nol temuan keras**
+- **Spesifikasi terkunci** `docs/brand/ux-testing.md` (11 seksi): doktrin manusia nyata adalah hakim (temuan tanpa bukti = opini), anatomi Round 1 tiga lapis (walkthrough struktural → sesi manusia nyata → laporan+backlog dengan skenario & skala yang sama agar bisa dibandingkan satu-satu), rekrutmen 5 peserta (tabel inklusi/eksklusi + imbal jasa santun), protokol sesi moderated think-aloud lima langkah (moderator diam — kegagalan peserta adalah data), skenario terkunci (tabel 5 tugas), skala pencatatan (waktu detik, friksi 0–3, kebingungan 0–3, sukses biner, rekomendasi 0–10), prioritisasi tertutup tiga pintu P0/P1/P2, hasil Round 1 (tabel temuan + pelajaran + kekuatan), backlog fase 6 + protokol ID lanjutan (T5…/B-06…), lingkup audit dikunci 8 pengukuran, Do/Don't + prosedur eksekusi ulang
+- **Tata kelola fase:** Fase 5 (UX & Pengujian) ditutup — sesuai VERSIONING, tag anotasi fase `v1.7.0.52` diterbitkan bersama commit ini; Day 51 (Sound Design — Opsional) dilewati keputusan pemilik, kitnya dapat dieksekusi kapan pun tanpa menggeser urutan BUILD=nomor hari
+
+**Pakar:** `E37` UX Research & User Testing (150 th) · `E38` Usability Heuristics (150 th)
 
 ### #050 · Day 50 · Rab 30 Des 2026 · `v1.7.0.49 → v1.7.0.50`
 
