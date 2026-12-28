@@ -216,7 +216,12 @@ export function Asesmen() {
         </>
       ) : (
         /* Hasil */
-        <div className="space-y-6">
+        <div
+          className="space-y-6"
+          /* Day 50: munculnya hasil diumumkan pembaca layar — konten baru
+             yang ditambahkan tanpa perpindahan fokus perlu aria-live. */
+          aria-live="polite"
+        >
           <div className="rounded-3xl border border-[var(--gn-amber-500)]/50 bg-[color-mix(in_srgb,var(--gn-amber-500)_8%,transparent)] p-8">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               LEVEL KEMATANGAN DIGITAL ANDA

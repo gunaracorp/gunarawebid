@@ -26,9 +26,9 @@ export default function EkosistemPage() {
           >
             ARSITEKTUR EKOSISTEM · SATU PANDANGAN
           </p>
-          <h2 className="mt-3 text-center font-display text-3xl font-bold sm:text-4xl">
+          <h1 className="mt-3 text-center font-display text-3xl font-bold sm:text-4xl">
             Sebelas Organ, Satu Peta Orbit
-          </h2>
+          </h1>
           <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
             Seluruh ekosistem dalam satu bidang pandang: tiga organ aktif mengorbit dekat pusat
             kendali, delapan organ menyusul pada cincin pembangunan — semuanya di atas satu

@@ -176,6 +176,11 @@ export function Uwa7Explorer() {
             aria-label="Progres checklist UWA-7"
           />
         </div>
+        {/* Day 50: perubahan progres diumumkan pembaca layar — progressbar
+            saja tidak diumumkan otomatis ketika nilainya berganti. */}
+        <span aria-live="polite" className="sr-only">
+          {totalCek} dari {LAPISAN.length * 3} butir checklist selesai
+        </span>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">

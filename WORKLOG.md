@@ -5,12 +5,27 @@
 
 ## Status
 
-- **Versi saat ini:** `v1.7.0.49` (Day 49 selesai — 404 & Error States)
+- **Versi saat ini:** `v1.7.0.50` (Day 50 selesai — Aksesibilitas Pass 1)
 - **Fase aktif:** Fase 2 berlanjut — forward-port fungsionalitas fase lanjut
-- **Progres:** 49/99 hari
+- **Progres:** 50/99 hari — SETENGAH JALAN
 - **Protokol lanjutan:** buka sesi baru dengan `LANJUTKAN GUNARA-OS DAY-XX`
 
 ## Entri
+
+### #050 · Day 50 · Rab 30 Des 2026 · `v1.7.0.49 → v1.7.0.50`
+
+**Judul:** Aksesibilitas Pass 1 — Keyboard Penuh, Dibacakan Sempurna (BUILD: a11y pass)
+
+**Hasil:**
+- **Fokus ghost dibereskan** (`back-to-top.tsx`): tombol yang disembunyikan visual (`opacity-0` + `pointer-events-none` setelah scroll ke atas) ternyata TETAP di urutan tab — Tab berhenti di tombol tak terlihat; kini `aria-hidden={!visible}` + `tabIndex={visible ? 0 : -1}` — keluar dari urutan tab dan dibungkam dari pembaca layar saat tersembunyi (temuan keras auditor baru)
+- **Semantik overlay ditegakkan** (`consent-banner.tsx`): banner persetujuan NON-MODAL (tidak memerangkap fokus) yang memakai `role="dialog"` menipu pembaca layar yang menuntut trap; kini `role="region"` + `aria-label` + `aria-live="polite"` — munculnya banner juga diumumkan; modal Radix (palette/sheet/dialog) tetap satu-satunya pemakai semantik dialog
+- **Pengumuman dinamis dilengkapi di 4 titik**: (1) salin warna brand-system — ikon Copy→Check hanya berubah visual, kini `<span role="status" class="sr-only">` mengumumkan "Kode warna tersalin"; (2) progres UWA-7 — `progressbar` tidak diumumkan otomatis saat nilainya berganti, kini span sr-only `aria-live` "N dari M butir selesai"; (3) kalkulator UMEA — tier berganti live saat mengetik, panel hasil kini `aria-live="polite" + aria-atomic="true"`; (4) hasil asesmen muncul tanpa perpindahan fokus — wrapper hasil kini `aria-live="polite"`
+- **Struktur h1 halaman ditegakkan di 3 halaman bermasalah**: metodologi ternyata TANPA h1 (langsung h3!) — `SectionHeading` mendapat prop `level="h1"` dan judul halaman naik ke h1; ekosistem tanpa h1 (h2 saja) — judul "Sebelas Organ, Satu Peta Orbit" naik ke h1 dengan id dipertahankan; kontak tanpa h1 (halaman hero-centric) — h1 eksplisit sr-only "Kontak Gunara — satu pintu, tertata" ditambahkan; kontrak baru: 15 halaman publik WAJIB tepat satu h1 (motion.h1 & h1-hasil-level dihitung, closing tag tidak)
+- **Auditor statis `scripts/audit_aksesibilitas.py`** — 7 pengukuran: (1) gambar berealt — parser tag MULTI-BARIS (grep satu baris tadi keliru: semua 9 <img>/<Image> sebenarnya sudah berealt, temuan lama = false positive); (2) pengumuman dinamis — 11 titik kontrak live/alert/status; (3) fokus ghost — aria-hidden+tabIndex dinamis wajib saat visual disembunyikan; (4) overlay semantik — region untuk non-modal, aria-modal untuk palette, SheetTitle untuk sheet; (5) h1 halaman — 15 halaman page+anchor; (6) form semantik — input wajib label di berkas yang sama (primitif shadcn ui/ dikecualikan — label diberikan pemanggil, dikunci di spesifikasi); (7) skip/lang/fokus — skip-link tersambung, lang=id, CSS skip-link:focus memunculkan, kontrak focus-visible hidup; riwayat `scripts/aksesibilitas-results.json` — hasil akhir **LULUS: nol temuan keras** (auditor menemukan & menuntaskan 9 temuan saat pertama jalan)
+- **Warisan dikunci** (spesifikasi §1): skip-link, lang, fokus terlihat (Day 45), reduced-motion, trap Radix, radiogroup asesmen, progressbar UWA-7, label UMEA — semuanya sudah ada dari hari-hari sebelumnya dan kini terdokumentasi sebagai kontrak permanen
+- **Spesifikasi terkunci** `docs/brand/aksesibilitas.md`: doktrin keyboard penuh & dibacakan sempurna, tabel 9 temuan yang dituntaskan, kontrak h1, kontrak pengumuman dinamis (apa/bagaimana/dilarang), kontrak fokus & overlay, gambar & form, lingkup audit 7 pengukuran, batas pass 1 (pass 2 = Day 57: uji NVDA/VoiceOver penuh), Do/Don't, prosedur eksekusi ulang
+
+**Pakar:** `D34` Accessibility & WCAG Auditor (150 th) · `D28` UX Architecture & Information Design (150 th)
 
 ### #049 · Day 49 · Sel 29 Des 2026 · `v1.7.0.48 → v1.7.0.49`
 

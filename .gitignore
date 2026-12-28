@@ -71,3 +71,6 @@ prompt
 
 # artefak backup lokal (Day 09)
 /backups/
+
+# database lokal runtime (pemulihan sandbox) — tidak pernah masuk repo
+prisma/*.db

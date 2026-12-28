@@ -182,7 +182,13 @@ export function KalkulatorUmea() {
       {/* Panel hasil */}
       <div className="space-y-5">
         {/* Kartu tier */}
-        <div className="rounded-3xl border border-border bg-card p-7 shadow-xl shadow-black/5">
+        <div
+          className="rounded-3xl border border-border bg-card p-7 shadow-xl shadow-black/5"
+          /* Day 50: tier berganti live saat input berubah — panel diumumkan
+             pembaca layar (aria-live polite + atomic: satu kesatuan hasil). */
+          aria-live="polite"
+          aria-atomic="true"
+        >
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             POSISI ANDA DI TANGGA UMEA
           </p>

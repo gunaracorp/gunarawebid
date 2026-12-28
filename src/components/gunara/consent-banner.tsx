@@ -58,8 +58,13 @@ export function ConsentBanner() {
 
   return (
     <div
-      role="dialog"
+      /* Day 50: banner TIDAK modal (tidak memerangkap fokus, tidak menutup
+         halaman) — semantik dialog menipu pembaca layar karena menuntut
+         trap fokus. Role region + aria-label adalah semantik yang benar
+         untuk overlay non-modal; munculnya banner diumumkan aria-live. */
+      role="region"
       aria-label="Persetujuan privasi"
+      aria-live="polite"
       /* Day 48: di layar sempit banner mengambang di atas Dock Jempol
          (bottom-20) — aksi jempol tidak pernah tertutup dialog; dari sm
          ke atas dock tidak ada, kembali ke bottom-4 baku. */

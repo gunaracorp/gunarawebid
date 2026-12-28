@@ -378,6 +378,7 @@ export function Methodology() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="judul-metodologi"
+          level="h1"
           kicker="Metodologi · Karya Intelektual"
           title="Tiga Doktrin, Satu Fondasi"
           description="Mesin intelektual di balik ekosistem: hukum organisasi yang terukur, sistem operasi digital pribadi, dan arsitektur web tujuh lapis."

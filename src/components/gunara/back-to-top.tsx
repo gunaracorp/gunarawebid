@@ -5,7 +5,10 @@ import { useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 /** Tombol kembali ke atas dengan ring progres scroll melingkar.
- *  Muncul setelah pengguna melewati ~1,5 layar; menghormati reduced-motion. */
+ *  Muncul setelah pengguna melewati ~1,5 layar; menghormati reduced-motion.
+ *  Day 50: saat tersembunyi, tombol diangkut keluar dari urutan tab
+ *  (tabIndex -1) dan disembunyikan dari pembaca layar (aria-hidden) —
+ *  tanpa ini, Tab bisa berhenti di tombol yang tidak terlihat (fokus ghost). */
 export function BackToTop() {
   const reduce = useReducedMotion();
   const [progress, setProgress] = useState(0);
@@ -38,6 +41,8 @@ export function BackToTop() {
       }
       aria-label="Kembali ke bagian atas halaman"
       title="Kembali ke atas"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       className={`mi-ring fixed bottom-20 right-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254872] bg-[#060d1f]/90 text-[#e6eef8] shadow-xl shadow-black/30 backdrop-blur transition-[transform,border-color,color,opacity] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-[var(--gn-amber-500)] hover:text-[var(--gn-amber-400)] active:scale-[0.92] lg:bottom-6 lg:right-6 ${
         visible
           ? "translate-y-0 opacity-100"

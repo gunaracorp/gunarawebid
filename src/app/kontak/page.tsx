@@ -47,6 +47,10 @@ const KANAL = [
 export default function KontakPage() {
   return (
     <PublicShell>
+      {/* Day 50: halaman hero-centric tanpa judul visual khusus — h1 eksplisit
+          (sr-only) wajib ada: setiap halaman wajib punya SATU h1, dibaca
+          pembaca layar sebelum seksi kanal & form. */}
+      <h1 className="sr-only">Kontak Gunara — satu pintu, tertata, mulai dari arsitektur</h1>
       <ContactCta />
 
       {/* Kanal resmi */}

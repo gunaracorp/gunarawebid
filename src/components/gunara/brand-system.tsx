@@ -66,6 +66,11 @@ function Swatch({ item }: { item: (typeof PALET)[number] }) {
       className="group overflow-hidden rounded-2xl border border-border bg-card text-left transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--gn-amber-500)]"
       aria-label={`Salin kode warna ${item.nama} ${item.hex}`}
     >
+      {/* Day 50: pertukaran ikon Copy→Check tidak diumumkan pembaca layar —
+          region status ini yang mengumumkan hasil salin secara eksplisit. */}
+      <span role="status" className="sr-only">
+        {tersalin ? `Kode warna ${item.hex} tersalin ke papan klip` : ""}
+      </span>
       <div
         className="relative flex h-20 items-end justify-between p-3"
         style={{ backgroundColor: item.swatch }}

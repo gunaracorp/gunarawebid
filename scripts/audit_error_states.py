@@ -62,7 +62,6 @@ CSS_GLOBAL = AKAR / "src" / "app" / "globals.css"
 BERKAS_VERSI = AKAR / "src" / "lib" / "versi.ts"
 JSON_KELUARAN = AKAR / "scripts" / "error-results.json"
 
-VERSI_HARI_INI = "v1.7.0.49"
 HARI = 49
 
 ENAM_KATEGORI = ["RENDER", "JARINGAN", "HIDRASI", "SUMBERDAYA", "AUTENTIKASI", "LAINNYA"]
@@ -276,11 +275,14 @@ def audit_css() -> list[dict]:
 
 def audit_versi() -> list[dict]:
     t: list[dict] = []
-    v = isi(BERKAS_VERSI)
-    if f'VERSI = "{VERSI_HARI_INI}"' not in v:
-        t.append(temuan("versi", f"versi.ts harus menyatakan {VERSI_HARI_INI}", lokasi="versi.ts"))
-    if f"HARI_ROADMAP = {HARI}" not in v:
-        t.append(temuan("versi", f"HARI_ROADMAP harus {HARI}", lokasi="versi.ts"))
+    # Day 50: dari angka keras ke sinkron format v1.7.0.{HARI_ROADMAP} —
+    # makna tetap (footer & pelabelan rilis wajib sinkron), tidak basi tiap hari.
+    m = re.search(r'VERSI = "(v\d+\.\d+\.(\d+)\.(\d+))"', isi(BERKAS_VERSI))
+    m_hari = re.search(r"HARI_ROADMAP = (\d+)", isi(BERKAS_VERSI))
+    if not m or not m_hari:
+        t.append(temuan("versi", "versi.ts tidak bisa dibaca (pola VERSI/HARI_ROADMAP hilang)", lokasi="versi.ts"))
+    elif m.group(3) != m_hari.group(1):
+        t.append(temuan("versi", f"versi.ts {m.group(1)} tidak sinkron dengan HARI_ROADMAP={m_hari.group(1)} — angka akhir versi wajib sama dengan hari roadmap", lokasi="versi.ts"))
 
     notfound = isi(BERKAS_404)
     if re.search(r"G-DOS v\d", notfound):
